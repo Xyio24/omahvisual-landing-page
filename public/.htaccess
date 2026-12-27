@@ -1,0 +1,15 @@
+# URL bersih di Apache/LiteSpeed: /about-us -> about-us.html
+Options -Indexes
+DirectorySlash Off
+ErrorDocument 404 /404.html
+AddType text/javascript .mjs
+
+RewriteEngine On
+# URL lama *.html diarahkan ke URL bersih
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+RewriteRule ^ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+(about-us|catalog|project)\.html[\s?]
+RewriteRule ^ /%1 [R=301,L]
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)$ /$1.html [L]
