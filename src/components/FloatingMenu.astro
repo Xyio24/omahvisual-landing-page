@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import logoKamera from '../assets/logo-kamera.png';
+import { links, phones, wa } from '../data/site';
+import Icon from './Icon.astro';
+
+const items = [
+  { label: 'Admin LED', href: wa(phones.adminLed), icon: 'whatsapp', tone: 'green' },
+  { label: 'Admin Rental', href: wa(phones.adminRental), icon: 'whatsapp', tone: 'green' },
+  { label: 'Gudang LED', href: links.mapsGudangLed, icon: 'pin', tone: 'dark' },
+  { label: 'Alamat Rental', href: links.mapsRental, icon: 'pin', tone: 'dark' },
+] as const;
+---
+<div class="floating">
+  <ul id="floating-list">
+    {items.map((i) => (
+      <li><a href={i.href} target="_blank" rel="noopener"><span>{i.label}</span><i class={i.tone}><Icon name={i.icon} size={30} /></i></a></li>
+    ))}
+    <li><a href={links.websiteKamera} target="_blank" rel="noopener"><span>Website Kamera</span><i><Image src={logoKamera} alt="" width={120} /></i></a></li>
+  </ul>
+  <button type="button" aria-label="Kontak cepat" aria-expanded="false" aria-controls="floating-list">
+    <span class="when-closed"><Icon name="chat" size={28} /></span>
+    <span class="when-open"><Icon name="close" size={28} /></span>
+  </button>
+</div>
+
+<style>
+  .floating { position: fixed; right: 35px; bottom: 30px; z-index: 15; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+  ul { display: grid; gap: 10px; visibility: hidden; opacity: 0; transform: translateY(16px); transition: 0.25s; }
+  .open ul { visibility: visible; opacity: 1; transform: none; }
+  .open ul a, button { pointer-events: auto; }
+  a { display: flex; align-items: center; justify-content: flex-end; gap: 20px; font: 400 15px/20px Inter, sans-serif; }
+  a span { padding: 8px 14px; border-radius: 12px; background: #fff; box-shadow: var(--shadow); }
+  i, button { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; color: #fff; overflow: hidden; }
+  .green { background: #1f9d3f; }
+  .dark { background: #333; }
+  button { background: #2f73d9; box-shadow: 0 4px 14px rgb(0 0 0 / 0.2); }
+  .when-open, .open .when-closed { display: none; }
+  .open .when-open { display: block; }
+  @media (max-width: 809px) { .floating { right: 20px; bottom: 24px; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.floating')!;
+  const button = root.querySelector('button')!;
+  const toggle = (open: boolean) => {
+    root.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', String(open));
+  };
+  button.addEventListener('click', () => toggle(!root.classList.contains('open')));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && toggle(false));
+  document.addEventListener('click', (e) => !root.contains(e.target as Node) && toggle(false));
+</script>

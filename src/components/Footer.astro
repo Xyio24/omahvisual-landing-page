@@ -1,0 +1,75 @@
+---
+import { formPhone, links, mapEmbeds, nav, phones, site, wa } from '../data/site';
+import Icon from './Icon.astro';
+
+const socials = [
+  { icon: 'phone', label: 'WhatsApp', href: wa(phones.adminRental) },
+  { icon: 'mail', label: 'Email', href: `mailto:${site.email}` },
+  { icon: 'instagram', label: 'Instagram', href: links.instagramKamera },
+  { icon: 'tiktok', label: 'TikTok', href: links.tiktok },
+] as const;
+const columns = [
+  { title: 'Links', items: [{ label: 'Home', href: '/' }, ...nav] },
+  { title: 'More Resources', items: [{ label: 'Sosial Media', href: links.instagramLed }, { label: 'FAQ', href: '/#faq' }] },
+];
+---
+<footer>
+  <div class="inner">
+    <div class="top">
+      <div class="contact">
+        <h2>Kontak Kami</h2>
+        <ul class="socials">
+          {socials.map((s) => <li><a href={s.href} aria-label={s.label}><Icon name={s.icon} size={17} /></a></li>)}
+        </ul>
+        <form class="promo" data-phone={formPhone}>
+          <input type="tel" name="phone" required placeholder="08123xxxxxxxx" aria-label="Nomor HP" autocomplete="tel" />
+          <button type="submit">Promo Terbaru!</button>
+        </form>
+      </div>
+      {columns.map((col) => (
+        <nav aria-label={col.title}>
+          <h3>{col.title}</h3>
+          <ul>{col.items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <div class="maps">
+      {mapEmbeds.map((m) => <iframe title={m.title} src={m.src} loading="lazy" />)}
+    </div>
+    <p class="copyright">Copyright © {new Date().getFullYear()} {site.copyright}</p>
+  </div>
+</footer>
+
+<style>
+  footer { padding: 64px 24px 40px; font: 500 16px/22px var(--display); letter-spacing: -0.04em; color: var(--muted); }
+  .inner { max-width: 1160px; margin-inline: auto; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 211px) minmax(0, 211px); gap: 40px 10px; padding: 0 10px 40px; border-bottom: 1px solid var(--line); }
+  h2 { font: 500 26px/34px var(--display); letter-spacing: -0.03em; color: #767676; }
+  h3 { font: inherit; color: #767676; margin-bottom: 8px; }
+  nav li a { display: inline-block; padding-block: 4px; }
+  nav li a:hover { color: #000; }
+  .socials { display: flex; gap: 20px; margin: 20px 0 36px; }
+  .socials a { width: 35px; height: 35px; border-radius: 50%; display: grid; place-items: center; background: rgb(0 0 0 / 0.15); color: #000; }
+  .promo { display: flex; width: min(500px, 100%); padding: 8px; border-radius: 100px; background: #fff; box-shadow: var(--shadow); }
+  .promo input { flex: 1; min-width: 0; border: 0; background: none; padding: 0 16px; border-radius: 100px; }
+  .promo button { padding: 11px 20px; border-radius: 92px; background: #2563d9; color: #fff; }
+  .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+  .maps iframe { width: 100%; height: 300px; border: 0; }
+  .copyright { margin-top: 40px; text-align: center; font: 400 15px/21px var(--display); color: #000; }
+  @media (max-width: 809px) {
+    footer { padding-bottom: 110px; }
+    .top { grid-template-columns: 1fr 1fr; }
+    .contact { grid-column: 1 / -1; }
+    .maps { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  import { wa } from '../data/site';
+  const form = document.querySelector<HTMLFormElement>('.promo')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const phone = new FormData(form).get('phone');
+    window.open(wa(form.dataset.phone!, `Halo, saya ingin info promo terbaru.\nNomor HP: ${phone}`), '_blank', 'noopener');
+  });
+</script>
