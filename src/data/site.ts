@@ -9,14 +9,11 @@ export const phones = {
 export const wa = (phone: string, text?: string) =>
   `https://wa.me/${phone}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 
-/** Nomor tujuan form kontak dan form promo */
-export const formPhone = phones.adminRental;
-
 export const site = {
-  name: 'Omah Visual LED',
-  title: 'Omah Visual LED - Rental VideoTron Malang | Sewa LED Malang | Sewa Kebutuhan Event',
+  name: 'Omah Visual',
+  title: 'Omah Visual - Sewa LED Videotron, Kamera & iPhone Malang',
   description:
-    'Jasa sewa LED Videotron profesional untuk event indoor & outdoor. Omah Visual LED menyediakan LED screen P3.9 & P2.6 berkualitas tinggi, didukung tim ahli dan pengalaman 1500+ event.',
+    'Omah Visual menyewakan LED videotron untuk event indoor & outdoor, serta kamera, lensa, iPhone, dan perlengkapan foto/video di Malang. Didukung tim ahli dan pengalaman 1.500+ event.',
   ogImage: '/assets/media/K0NhqAhyY4W41hAJr9ozYZAYZN8.png',
   favicon: '/assets/media/RUO67DccA87FV0ry1FLlHWUQJE.png',
   email: 'omahvisualkamstu@gmail.com',
@@ -56,8 +53,9 @@ export const nav = [
 
 /** Halaman yang muncul di pencarian */
 export const searchPages = [
-  { title: 'Omah Visual LED - Rental VideoTron Malang | Sewa LED Malang | Sewa Kebutuhan Event', href: '/', keywords: 'beranda home' },
-  { title: 'Katalog LED Videotron', href: '/catalog', keywords: 'catalog harga paket sewa konser wedding spesifikasi layout 3d' },
+  { title: 'Omah Visual - Sewa LED Videotron, Kamera & iPhone Malang', href: '/', keywords: 'beranda home' },
+  { title: 'Katalog LED Videotron', href: '/catalog/led', keywords: 'catalog harga paket sewa konser wedding spesifikasi layout 3d' },
+  { title: 'Katalog Kamera & iPhone', href: '/catalog/kamera', keywords: 'catalog rental sewa kamera lensa sony canon iphone lighting audio tripod proyektor drone gopro' },
   { title: 'Project', href: '/project', keywords: 'event led portofolio konser' },
   { title: 'CV. HAN MEDIA TEKINDO', href: '/about-us', keywords: 'about us tentang kami perusahaan omah visual led' },
   { title: 'Groundbreaking Ceremony KT&G', href: '/project/gourndbreaking-ceremony-kt-g', keywords: 'led corporate' },

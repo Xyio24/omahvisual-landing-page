@@ -5,8 +5,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingMenu from '../components/FloatingMenu.astro';
 
-interface Props { title?: string; description?: string }
-const { title = site.title, description = site.description } = Astro.props;
+interface Props { title?: string; description?: string; promoPhone?: string }
+const { title = site.title, description = site.description, promoPhone } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
 const ogImage = new URL(site.ogImage, Astro.site);
 ---
@@ -30,7 +30,7 @@ const ogImage = new URL(site.ogImage, Astro.site);
   <body>
     <Header />
     <main><slot /></main>
-    <Footer />
+    <Footer {promoPhone} />
     <FloatingMenu />
     <script>
       import '../scripts/smooth-scroll';
