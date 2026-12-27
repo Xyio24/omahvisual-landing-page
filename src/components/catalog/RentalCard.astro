@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import { rentUrl, rupiah, type Product } from '../../lib/rental.js';
+import { rentalImage } from '../../data/rental';
+
+// Tanpa `product`, hasilnya kartu kosong yang dipakai skrip untuk produk baru
+interface Props { product?: Product; hidden?: boolean; eager?: boolean }
+const { product, hidden = false, eager = false } = Astro.props;
+const image = rentalImage(product?.image ?? null);
+const [hours, price] = product?.prices[0] ?? [0, 0];
+---
+<li class="card" data-id={product?.id} hidden={hidden}>
+  <button class="open" type="button" aria-haspopup="dialog">
+    <span class="photo">{image ? <Image src={image} alt="" width={400} loading={eager ? 'eager' : 'lazy'} /> : <span class="no-photo">Foto belum ada</span>}</span>
+    <span class="category">{product?.category}</span>
+    <span class="name">{product?.name}</span>
+  </button>
+  <p class="price"><strong>{rupiah(price)}</strong> <span>/ {hours} jam</span></p>
+  <div class="hours" role="group" aria-label="Lama sewa">
+    {product?.prices.map(([h], i) => <button type="button" data-hours={h} aria-pressed={i === 0 ? 'true' : 'false'}>{h} Jam</button>)}
+  </div>
+  <a class="btn rent" href={product && rentUrl(product.id, hours)} target="_blank" rel="noopener">Sewa</a>
+</li>

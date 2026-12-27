@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import CatalogTop from '../../components/catalog/CatalogTop.astro';
+import RentalCatalog from '../../components/catalog/RentalCatalog.astro';
+import { phones } from '../../data/site';
+---
+<Base
+  title="Katalog Sewa Kamera, Lensa & iPhone Malang - Omah Visual"
+  description="Sewa kamera Sony dan Canon, lensa, iPhone, drone, lighting, dan audio di Malang. Lihat harga per 6, 12, dan 24 jam, lalu pesan online."
+  promoPhone={phones.adminRental}
+>
+  <CatalogTop tag="Harga" muted="Katalog" title="Kamera & iPhone"><RentalCatalog /></CatalogTop>
+</Base>
