@@ -20,6 +20,7 @@ Buka http://localhost:3000.
 | `npm run dev` | Server development, halaman ikut berubah saat file disimpan |
 | `npm run build` | Membuat website siap deploy di folder `dist/` |
 | `npm run preview` | Membuka hasil build di http://localhost:3000 |
+| `npm run sync:rental` | Menyalin produk, harga, dan foto terbaru dari web rental |
 
 ## Status halaman
 
@@ -28,10 +29,12 @@ Website sedang dipindahkan bertahap ke [Astro](https://astro.build). Halaman yan
 | URL | Status | File |
 | --- | --- | --- |
 | `/` | Astro | `src/pages/index.astro` |
+| `/catalog` | Astro | `src/pages/catalog.astro` |
+| `/catalog/led` | Astro | `src/pages/catalog/led.astro` |
+| `/catalog/kamera` | Astro | `src/pages/catalog/kamera.astro` |
 | `/about-us` | HTML lama | `public/about-us.html` |
 | `/project` | HTML lama | `public/project.html` |
 | `/project/<nama-project>` | HTML lama | `public/project/<nama-project>.html` |
-| `/catalog` | HTML lama | `public/catalog.html` |
 | Halaman tidak ditemukan | HTML lama | `public/404.html` |
 
 ## Mengubah isi
@@ -39,6 +42,7 @@ Website sedang dipindahkan bertahap ke [Astro](https://astro.build). Halaman yan
 | Yang diubah | File |
 | --- | --- |
 | Teks, foto, harga, review, dan FAQ halaman utama | `src/data/home.ts` |
+| Paket dan contoh layout di katalog LED | `src/data/led.ts` |
 | Nomor WhatsApp, link sosial media, menu, dan pencarian | `src/data/site.ts` |
 | Warna, font, dan gaya umum | `src/styles/global.css` |
 | Waktu dan bentuk efek muncul | `src/scripts/appear.ts` |
@@ -60,8 +64,18 @@ public/              Disalin apa adanya ke hasil build
   *.html, project/   Halaman yang belum dipindah
   assets/            Aset halaman yang belum dipindah
   .htaccess          Aturan URL untuk Apache/LiteSpeed
+scripts/             Skrip sync katalog rental
 server.mjs           Server untuk `npm run preview`
 ```
+
+## Katalog kamera
+
+Produk, harga, dan foto di `/catalog/kamera` berasal dari web rental (`rental.omahvisual.com`), jadi perubahan dilakukan di sana.
+
+- `npm run sync:rental` menyimpan data ke `src/data/rental.json` dan foto ke `src/assets/rental/`. Keduanya ikut di-commit. Foto yang sudah tersimpan tidak diunduh lagi.
+- Di website yang sudah online, harga dan daftar produk juga diperbarui langsung di browser. Kalau web rental tidak bisa dihubungi, yang tampil adalah data dari sync terakhir. Ini hanya jalan di `https://omahvisual.com` karena web rental menolak domain lain, termasuk `localhost`.
+- Kalau jumlah produk turun lebih dari separuh, sync berhenti supaya katalog tidak kosong karena gangguan. Untuk tetap melanjutkan: `npm run sync:rental -- --force`.
+- Tombol Sewa membuka produk dan durasi yang sama di web rental.
 
 ## Animasi
 
