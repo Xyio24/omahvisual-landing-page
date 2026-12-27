@@ -2,56 +2,90 @@
 import { Image } from 'astro:assets';
 import { reviews, stats } from '../../data/home';
 import { links } from '../../data/site';
+import Icon from '../Icon.astro';
 
 const half = Math.ceil(reviews.length / 2);
 const rows = [reviews.slice(0, half), reviews.slice(half)];
 ---
-<section class="section">
-  <div class="section-head" data-reveal>
+<section>
+  <div class="section-head">
     <span class="tag">Reviews</span>
-    <h2 class="title"><a href={links.googleReviews} target="_blank" rel="noopener">1.500+ Review di Google Kami!</a></h2>
+    <h2 class="title">1.500+ Review di Google Kami!</h2>
   </div>
-  <div class="rows">
+  <a class="rows" href={links.googleReviews} target="_blank" rel="noopener" aria-label="Lihat review di Google">
     {rows.map((row, r) => (
-      <div class:list={['marquee', { reverse: r === 1 }]} style="--speed:50s">
-        <div class="marquee-track">
-          {[0, 1].map((copy) => row.map((rev) => (
-            <figure aria-hidden={copy ? 'true' : undefined}>
-              <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+      <div class="fade" data-ticker="70" data-reverse={r === 1 ? '' : undefined}>
+        <div class="track">
+          {row.map((rev) => (
+            <figure>
+              <div class="stars" role="img" aria-label="5 dari 5 bintang">{[1, 2, 3, 4, 5].map(() => <Icon name="star" />)}</div>
               <blockquote>{rev.text}</blockquote>
               <figcaption>
                 <Image src={rev.avatar} alt="" width={84} height={84} />
                 <span>{rev.name}<small>{rev.role}</small></span>
               </figcaption>
             </figure>
-          )))}
+          ))}
         </div>
       </div>
     ))}
-  </div>
+  </a>
   <dl class="stats">
-    {stats.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+    {stats.map((s) => {
+      const final = s.to.toFixed(s.decimals) + s.suffix;
+      return (
+        <div>
+          <dt>{s.label}</dt>
+          <dd><span class="size" aria-hidden="true">{final}</span><span class="value" data-from={s.from} data-to={s.to} data-decimals={s.decimals} data-suffix={s.suffix}>{final}</span></dd>
+        </div>
+      );
+    })}
   </dl>
 </section>
 
 <style>
-  .rows { width: min(100%, 1280px); margin: 40px auto; display: grid; gap: 14px; }
-  figure { width: 400px; height: 220px; flex: none; margin-right: 24px; padding: 20px 24px; border-radius: 16px; background: var(--surface-soft); display: flex; flex-direction: column; font-family: var(--display); }
-  .stars { font-size: 21px; line-height: 20px; letter-spacing: 3px; color: #ffcc00; }
-  blockquote { margin: 10px 0 0; font-size: 18px; line-height: 1.4; letter-spacing: -0.04em; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-  figcaption { margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.4; font-weight: 400; letter-spacing: -0.04em; }
-  figcaption img { width: 42px; height: 42px; border-radius: 50%; }
+  section { display: flex; flex-direction: column; align-items: center; gap: 40px; width: 100%; max-width: 1440px; margin-inline: auto; padding: 64px 80px; scroll-margin-top: 30px; }
+  .rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; width: 100%; }
+  [data-ticker] { height: 220px; padding-inline: 10px; }
+  .track { gap: 24px; }
+  figure { display: flex; flex-direction: column; position: relative; width: 400px; height: 220px; flex: none; padding: 20px 24px; border-radius: 16px; background: var(--surface-soft); font-family: var(--display); font-feature-settings: var(--letters); }
+  figure::after { content: ''; position: absolute; inset: 0; border: 1px solid #eee; border-radius: inherit; }
+  .stars { display: flex; gap: 4px; color: #ffd000; }
+  blockquote { margin-top: 10px; font-size: 18px; line-height: 1.4; letter-spacing: -0.04em; color: var(--muted); text-wrap: balance; }
+  figcaption { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-block: 10px; font-size: 14px; line-height: 1.4; font-weight: 400; letter-spacing: -0.04em; }
+  figcaption img { width: 42px; height: 42px; border-radius: 40px; object-fit: cover; }
   small { display: block; font-size: inherit; color: var(--muted); }
-  .stats { display: flex; justify-content: center; margin: 0; font-family: var(--display); }
-  .stats div { display: flex; flex-direction: column-reverse; padding: 6px 40px; text-align: center; }
-  .stats div + div { border-left: 1px solid #ddd; }
-  dd { margin: 0; font-size: 54px; line-height: 1.1; letter-spacing: -0.03em; }
-  dt { font-size: 14px; line-height: 1.4; font-weight: 400; letter-spacing: -0.03em; color: var(--muted); }
-  @media (max-width: 809px) {
-    figure { width: 320px; margin-right: 14px; padding: 18px; }
-    blockquote { font-size: 16px; }
-    .stats div { flex: 1; padding: 6px 10px; justify-content: flex-end; }
-    dd { font-size: 28px; }
-    dt { font-size: 12px; }
+  .stats { display: flex; align-items: center; justify-content: center; gap: 81px; height: 119px; font-family: var(--display); font-feature-settings: var(--letters); }
+  .stats div { position: relative; display: flex; flex-direction: column-reverse; align-items: center; justify-content: center; gap: 4px; height: 119px; padding: 16px; }
+  .stats div + div::before { content: ''; position: absolute; left: -41px; top: 20%; width: 1px; height: 60%; background: #eee; }
+  dd { position: relative; font-feature-settings: normal; font-size: 54px; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+  .size { visibility: hidden; }
+  .value { position: absolute; inset: 0; text-align: center; }
+  dt { font-size: 14px; line-height: 1.4; font-weight: 400; letter-spacing: -0.03em; color: var(--muted); white-space: nowrap; }
+  @media (max-width: 1199.98px) { .title { font-size: 45px; } }
+  @media (max-width: 809.98px) {
+    section { gap: 0; padding: 20px; }
+    .title { max-width: 230px; font-size: 35px; }
+    .rows { width: calc((100% - 120px) * 1.5); }
+    .stats { gap: 0; }
+    .stats div + div::before { left: 0; }
+    dd { font-size: 30px; }
+    dt { font-size: 12px; letter-spacing: -0.04em; }
   }
 </style>
+
+<script>
+  import { animate, inView } from 'motion';
+  import { reducedMotion } from '../../scripts/appear';
+
+  if (!reducedMotion) {
+    for (const el of document.querySelectorAll<HTMLElement>('.stats .value')) {
+      const { from, to, decimals, suffix } = el.dataset;
+      const show = (value: number) => (el.textContent = value.toFixed(Number(decimals)) + suffix);
+      show(Number(from));
+      inView(el, () => {
+        animate(Number(from), Number(to), { type: 'spring', bounce: 0, duration: 1, onUpdate: show });
+      });
+    }
+  }
+</script>

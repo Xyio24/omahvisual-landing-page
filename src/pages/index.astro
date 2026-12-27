@@ -15,9 +15,17 @@ import Faq from '../components/home/Faq.astro';
   <WhyUs />
   <InstagramFeed />
   <Projects />
-  <Specs />
-  <Reviews />
+  <!-- Di layar < 1440px, review tampil sebelum spesifikasi -->
+  <div class="swap">
+    <div><Specs /></div>
+    <div class="reviews"><Reviews /></div>
+  </div>
   <HowToRent />
   <Contact />
   <Faq />
 </Base>
+
+<style>
+  .swap { display: grid; grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 1439.98px) { .reviews { order: -1; } }
+</style>

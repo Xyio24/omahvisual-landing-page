@@ -3,9 +3,9 @@ import { instagramFeedId } from '../../data/home';
 import { links } from '../../data/site';
 import Icon from '../Icon.astro';
 ---
-<section class="feed container" data-feed={instagramFeedId}>
+<section class="feed" data-feed={instagramFeedId}>
   <div class="profile">
-    <img class="avatar" alt="" width="56" height="56" hidden />
+    <img class="avatar" alt="" width="56" height="56" />
     <div class="who">
       <strong data-name>Omah Visual LED</strong>
       <span>@omahvisual.led</span>
@@ -14,35 +14,43 @@ import Icon from '../Icon.astro';
       <div><dd data-followers></dd><dt>Followers</dt></div>
       <div><dd data-following></dd><dt>Following</dt></div>
     </dl>
-    <a href={links.instagramLed} target="_blank" rel="noopener"><Icon name="instagram" size={18} /><span>Follow Me</span></a>
+    <a class="follow" href={links.instagramLed} target="_blank" rel="noopener"><Icon name="instagramBrand" size={16} />Follow Me<Icon name="chevron" size={12} /></a>
   </div>
-  <ul class="posts" hidden></ul>
+  <div class="posts"></div>
+  <template><Icon name="instagramBrand" size={18} /></template>
 </section>
 
 <style>
-  .feed { max-width: 1296px; padding-block: 24px 40px; }
-  .profile { display: flex; align-items: center; gap: 20px; padding: 20px; border-radius: 48px; background: #fff; font: 400 14px/1.3 Inter, sans-serif; letter-spacing: 0; }
-  .avatar { border-radius: 50%; }
-  .who { margin-right: auto; }
-  strong, dd { display: block; margin: 0; font-size: 16px; font-weight: 500; }
-  .who span, dt { color: var(--muted); }
-  dl { display: flex; gap: 40px; margin: 0 80px 0 0; text-align: center; }
-  dl div { display: flex; flex-direction: column; }
+  .feed { width: 90%; max-width: 1296px; margin-inline: auto; font-family: Inter, sans-serif; letter-spacing: 0; }
+  .profile { display: flex; align-items: center; gap: 20px; min-height: 98px; padding: 20px; border: 1px solid #e5e5e5; border-radius: 48px; background: #fff; font-size: 14px; line-height: 17px; font-weight: 400; }
+  .avatar { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+  .avatar:not([src]) { visibility: hidden; }
+  .who { display: grid; gap: 2px; }
+  strong { font-size: 16px; line-height: 20px; font-weight: 500; color: #171717; }
+  .who span, dt { color: #737373; }
+  dl { flex: none; display: flex; align-items: center; gap: 32px; margin-left: 12px; padding-left: 20px; }
+  dl::before { content: ''; width: 1px; height: 32px; margin-right: 20px; background: #e5e5e5; }
   dl[hidden] { display: none; }
-  .profile a { display: flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 20px; background: #000; color: #fff; font-weight: 500; white-space: nowrap; }
-  .posts { columns: 4; column-gap: 16px; margin-top: 16px; }
-  .posts[hidden] { display: none; }
-  .posts :global(li) { break-inside: avoid; margin-bottom: 16px; border-radius: 32px; overflow: hidden; background: #ddd; }
-  .posts :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 0.4s; }
-  .posts :global(li:nth-child(4n + 2) img), .posts :global(li:nth-child(4n + 3) img) { aspect-ratio: 312 / 405; }
-  .posts :global(a:hover img) { transform: scale(1.04); }
-  @media (max-width: 809px) {
-    .posts { columns: 2; }
-    .posts :global(li) { border-radius: 20px; }
-    dl, dl[hidden] { display: none; }
-    .profile { border-radius: 32px; gap: 14px; }
-    .profile a { padding: 11px; }
-    .profile a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  dl div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  dd { font-size: 16px; line-height: 20px; font-weight: 500; }
+  .follow { flex: none; display: flex; align-items: center; gap: 8px; margin-left: auto; padding: 12px 16px; border-radius: 20px; background: #000; color: #fff; font-weight: 500; white-space: nowrap; transition: opacity 0.2s; }
+  .follow:hover { opacity: 0.8; }
+  .posts { display: flex; align-items: flex-start; gap: 16px; margin-top: 32px; --radius: 28px; --pad: 10%; }
+  .posts:empty { display: none; }
+  .posts :global(.column) { flex: 1; min-width: 0; display: grid; gap: 16px; }
+  .posts :global(.post) { position: relative; display: block; aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; }
+  .posts :global(.post.tall) { aspect-ratio: 312 / 405.2; }
+  .posts :global(.post > img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .posts :global(.post:hover > img) { transform: scale(1.1); }
+  .posts :global(.info) { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; gap: 8px; padding: var(--pad); background: rgb(10 10 10 / 0.64); color: #fff; font-size: 14px; line-height: 32px; font-weight: 500; opacity: 0; transition: opacity 0.4s; }
+  .posts :global(.post:hover .info), .posts :global(.post:focus-visible .info) { opacity: 1; }
+  .posts :global(.info img) { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+  .posts :global(.info svg) { margin: 0 0 7px auto; }
+  @media (max-width: 1199.98px) { .follow { display: none; } dl { margin-left: auto; } }
+  @media (max-width: 809.98px) {
+    dl { display: none; }
+    .who { margin-right: 32px; }
+    .posts { --radius: 18px; }
   }
 </style>
 
@@ -64,30 +72,36 @@ import Icon from '../Icon.astro';
     $('[data-followers]').textContent = count.format(extra.followersCount);
     $('[data-following]').textContent = count.format(extra.followingCount);
     $('dl').hidden = false;
-    if (isHttps(extra.avatar)) {
-      $<HTMLImageElement>('.avatar').src = extra.avatar;
-      $('.avatar').hidden = false;
-    }
-    const posts = media.filter((m) => isHttps(m.mediaUrl) && isHttps(m.permalink)).slice(0, 8);
-    $('.posts').append(
-      ...posts.map((m) => {
-        const img = Object.assign(new Image(), {
-          loading: 'lazy', src: m.mediaUrl, alt: m.caption?.split('\n')[0].slice(0, 120) || 'Postingan Instagram Omah Visual LED',
-        });
-        const a = Object.assign(document.createElement('a'), { href: m.permalink, target: '_blank', rel: 'noopener' });
-        const li = document.createElement('li');
-        a.append(img);
-        li.append(a);
-        return li;
-      }),
-    );
-    $('.posts').hidden = posts.length === 0;
+    const avatar = isHttps(extra.avatar) ? extra.avatar : '';
+    if (avatar) $<HTMLImageElement>('.avatar').src = avatar;
+
+    const posts = media.filter((m) => isHttps(m.mediaUrl) && isHttps(m.permalink));
+    const cards = posts.slice(0, 8).map((m) => {
+      const a = Object.assign(document.createElement('a'), { className: 'post', href: m.permalink, target: '_blank', rel: 'noopener' });
+      const img = Object.assign(new Image(), {
+        loading: 'lazy', src: m.mediaUrl, alt: m.caption?.split('\n')[0].slice(0, 120) || 'Postingan Instagram Omah Visual LED',
+      });
+      const info = Object.assign(document.createElement('div'), { className: 'info' });
+      if (avatar) info.append(Object.assign(new Image(), { src: avatar, alt: '' }));
+      info.append('omahvisual.led', $<HTMLTemplateElement>('template').content.cloneNode(true));
+      a.append(img, info);
+      return a;
+    });
+    // 4 kolom, atau 2 kolom dengan 6 foto di HP. Kotak dan foto tinggi berselang-seling.
+    const phone = matchMedia('(max-width: 809.98px)');
+    const layout = () => {
+      const count = phone.matches ? 2 : 4;
+      const columns = Array.from({ length: count }, () => Object.assign(document.createElement('div'), { className: 'column' }));
+      cards.slice(0, phone.matches ? 6 : 8).forEach((card, i) => {
+        const column = i % count;
+        card.classList.toggle('tall', (column + Math.floor(i / count)) % 2 === 1);
+        columns[column].append(card);
+      });
+      $('.posts').replaceChildren(...columns);
+    };
+    phone.addEventListener('change', layout);
+    if (cards.length) layout();
   }
 
-  // Dimuat saat hampir terlihat. Kalau gagal, kartu profil dan tombol Follow tetap tampil.
-  new IntersectionObserver((entries, observer) => {
-    if (!entries.some((e) => e.isIntersecting)) return;
-    observer.disconnect();
-    load().catch((err) => console.warn('Feed Instagram tidak bisa dimuat:', err));
-  }, { rootMargin: '800px' }).observe(root);
+  load().catch((err) => console.warn('Feed Instagram tidak bisa dimuat:', err));
 </script>
