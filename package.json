@@ -1,0 +1,14 @@
+{
+  "name": "omahvisual-landing-page",
+  "version": "1.0.0",
+  "description": "Website company profile Omah Visual LED, jasa sewa LED videotron untuk event di Malang.",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
