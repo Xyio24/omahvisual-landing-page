@@ -4,52 +4,73 @@ Website company profile **Omah Visual LED**, penyedia jasa sewa LED videotron un
 
 ## Menjalankan di lokal
 
-Butuh [Node.js](https://nodejs.org) 18 atau lebih baru. Tidak ada dependency yang perlu di-install.
+Butuh [Node.js](https://nodejs.org) 22.23.4 atau lebih baru.
 
 ```bash
 git clone https://github.com/Xyio24/omahvisual-landing-page.git
 cd omahvisual-landing-page
+npm install
 npm run dev
 ```
 
-Buka http://localhost:3000. Untuk memakai port lain, set environment variable `PORT`.
+Buka http://localhost:3000.
 
-## Halaman
-
-| URL | File |
+| Perintah | Fungsi |
 | --- | --- |
-| `/` | `public/index.html` |
-| `/about-us` | `public/about-us.html` |
-| `/project` | `public/project.html` |
-| `/project/<nama-project>` | `public/project/<nama-project>.html` |
-| `/catalog` | `public/catalog.html` |
-| Halaman tidak ditemukan | `public/404.html` |
+| `npm run dev` | Server development, halaman ikut berubah saat file disimpan |
+| `npm run build` | Membuat website siap deploy di folder `dist/` |
+| `npm run preview` | Membuka hasil build di http://localhost:3000 |
+
+## Status halaman
+
+Website sedang dipindahkan bertahap ke [Astro](https://astro.build). Halaman yang belum dipindah tetap berjalan dari HTML di `public/`.
+
+| URL | Status | File |
+| --- | --- | --- |
+| `/` | Astro | `src/pages/index.astro` |
+| `/about-us` | HTML lama | `public/about-us.html` |
+| `/project` | HTML lama | `public/project.html` |
+| `/project/<nama-project>` | HTML lama | `public/project/<nama-project>.html` |
+| `/catalog` | HTML lama | `public/catalog.html` |
+| Halaman tidak ditemukan | HTML lama | `public/404.html` |
+
+## Mengubah isi
+
+| Yang diubah | File |
+| --- | --- |
+| Teks, foto, harga, review, dan FAQ halaman utama | `src/data/home.ts` |
+| Nomor WhatsApp, link sosial media, menu, dan pencarian | `src/data/site.ts` |
+| Warna, font, dan gaya umum | `src/styles/global.css` |
+
+Foto disimpan di `src/assets/`. Ukuran dan formatnya dioptimalkan otomatis saat build.
 
 ## Struktur folder
 
 ```
-public/            Isi website, folder inilah yang di-deploy
-  assets/images/   Gambar (akhiran -s512, -s1024, dst. adalah versi kecilnya)
-  assets/fonts/    Font
-  assets/js/       JavaScript hasil build Framer
-  assets/icons/    Ikon Phosphor
-  assets/media/    Media lain
-  assets/cms/      Data project untuk JavaScript
-  .htaccess        Aturan URL untuk Apache/LiteSpeed
-server.mjs         Server lokal untuk development
+src/
+  pages/             Halaman, satu file untuk satu URL
+  components/        Header, footer, dan komponen bersama
+  components/home/   Bagian-bagian halaman utama
+  data/              Isi website
+  layouts/           Kerangka HTML dan metadata
+  assets/            Gambar dan font
+public/              Disalin apa adanya ke hasil build
+  *.html, project/   Halaman yang belum dipindah
+  assets/            Aset halaman yang belum dipindah
+  .htaccess          Aturan URL untuk Apache/LiteSpeed
+server.mjs           Server untuk `npm run preview`
 ```
 
-## Yang perlu diketahui sebelum mengedit
+## Yang perlu diketahui
 
-- Halaman ini adalah build statis Framer (React). File di `assets/js/` sudah di-minify dan tidak dimaksudkan untuk diedit manual.
-- Konten ada di dua tempat: HTML dan JavaScript. Saat halaman dibuka, JavaScript mengambil alih tampilan, jadi teks yang hanya diubah di HTML bisa kembali ke versi lama.
-- Data project tersimpan dalam format biner di `assets/cms/`.
-- Form kontak mengirim data ke layanan form Framer, lalu mengarahkan pengunjung ke WhatsApp.
-- Feed Instagram (FeedSpring), video YouTube, dan Google Maps dimuat dari layanan aslinya, jadi butuh koneksi internet.
+- Form kontak dan form promo membuka WhatsApp dengan pesan yang sudah terisi. Data tidak disimpan di server.
+- Feed Instagram dimuat dari FeedSpring. Kalau layanannya bermasalah, yang tampil hanya kartu profil.
+- HTML lama adalah build statis Framer. JavaScript-nya mengambil alih tampilan saat halaman dibuka, jadi teks yang hanya diubah di HTML bisa kembali ke versi lama. Untuk perubahan besar, pindahkan halamannya ke Astro.
+- Setelah sebuah halaman dibuat di `src/pages/`, hapus versi HTML-nya di `public/`.
 
 ## Deploy
 
-Upload seluruh isi folder `public/`, termasuk `.htaccess`, ke root domain. Path aset diawali `/assets/`, jadi website tidak bisa dipasang di subfolder.
+Jalankan `npm run build`, lalu upload seluruh isi folder `dist/`, termasuk `.htaccess`, ke root domain. Website tidak bisa dipasang di subfolder.
 
 ## Aturan commit
 
