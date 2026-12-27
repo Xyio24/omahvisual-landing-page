@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import { products } from '../../data/home';
+---
+<section class="section">
+  <div class="section-head" data-reveal>
+    <span class="tag">Features</span>
+    <h2 class="title"><span class="soft">Spesifikasi</span> LED Videotron</h2>
+  </div>
+  <ul class="cards">
+    {products.map((p) => (
+      <li data-reveal>
+        <h3>{p.name}</h3>
+        <ul class="specs">{p.specs.map((s) => <li>{s}</li>)}</ul>
+        <Image src={p.image} alt={`Panel LED ${p.name}`} width={350} />
+        <p>{p.price}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="more"><a class="btn" href="/catalog">Katalog LED</a></div>
+</section>
+
+<style>
+  .cards { width: min(100% - 48px, 1360px); margin: 40px auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .cards > li { display: flex; flex-direction: column; padding: 20px 40px; border-radius: 40px; background: var(--surface-soft); font-family: Inter, sans-serif; }
+  h3, p { font: 500 20px/28px Inter, sans-serif; letter-spacing: -0.02em; }
+  .specs { margin: 6px 0 10px; padding-left: 20px; list-style: disc; font-size: 16px; line-height: 1.6; letter-spacing: -0.04em; color: var(--muted); }
+  img { width: 175px; margin: auto auto 10px; }
+  p { text-align: center; }
+  .more { text-align: center; }
+  @media (max-width: 1199px) { .cards > li { padding-inline: 24px; } h3 { font-size: 18px; } }
+  @media (max-width: 959px) { .cards { grid-template-columns: minmax(0, 440px); justify-content: center; } }
+</style>

@@ -1,0 +1,49 @@
+---
+import { faqs } from '../../data/home';
+import Icon from '../Icon.astro';
+
+const half = Math.ceil(faqs.length / 2);
+---
+<section id="faq">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">(FAQ)</p>
+      <h2 class="title">Masih Bingung?<br /><span class="soft">Cari Jawaban di sini!</span></h2>
+    </div>
+    <div class="columns">
+      {[faqs.slice(0, half), faqs.slice(half)].map((column) => (
+        <div>
+          {column.map((f) => {
+            const List = f.ordered ? 'ol' : 'ul';
+            return (
+              <details>
+                <summary>{f.question}<span><Icon name="plus" size={14} /></span></summary>
+                <div class="answer">
+                  <p>{f.before}</p>
+                  {f.lead && <p>{f.lead}</p>}
+                  <List>{f.list.map((i) => <li>{i}</li>)}</List>
+                  {f.after && <p>{f.after}</p>}
+                </div>
+              </details>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  section { padding-block: 144px 120px; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 64px; }
+  .columns > div { display: grid; gap: 16px; align-content: start; }
+  details { border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #000; color: #fff; transition: rotate 0.25s; }
+  details[open] summary span { rotate: 45deg; }
+  .answer { display: grid; gap: 12px; padding: 0 24px 24px; color: var(--muted); }
+  ol, ul { padding-left: 22px; list-style: disc; }
+  ol { list-style: decimal; }
+  @media (max-width: 809px) { section { padding-block: 80px 60px; } .columns { grid-template-columns: 1fr; margin-top: 40px; } }
+</style>

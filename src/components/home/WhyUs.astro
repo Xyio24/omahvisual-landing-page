@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../assets/home/why-us.jpg';
+import { clients, whyUs } from '../../data/home';
+import { phones, wa } from '../../data/site';
+---
+<section id="kenapa-ovis">
+  <div class="grid">
+    <div class="copy" data-reveal>
+      <span class="tag">Why Us?</span>
+      <h2 class="title">Kenapa sewa di Omah Visual LED?</h2>
+      {whyUs.intro.map((p) => <p>{p}</p>)}
+      <ul>{whyUs.points.map((p) => <li>{p}</li>)}</ul>
+      <p>{whyUs.outro}</p>
+      <a class="btn" href={wa(phones.adminLed)}>Kontak Admin LED!</a>
+    </div>
+    <div class="photo" data-reveal>
+      <Image src={photo} alt="Penonton nobar di depan layar LED Omah Visual" widths={[545, 1090]} sizes="(max-width: 809px) 100vw, 545px" />
+    </div>
+  </div>
+  <p class="trusted">Telah dipercaya oleh :</p>
+  <div class="marquee" style="--speed:45s">
+    <div class="marquee-track">
+      {[0, 1].map((copy) => clients.map((c) => (
+        <div class="client" aria-hidden={copy ? 'true' : undefined}><Image src={c.image} alt={copy ? '' : c.name} width={160} /></div>
+      )))}
+    </div>
+  </div>
+</section>
+
+<style>
+  section { padding: 80px 0 40px; }
+  .grid { width: min(100% - 48px, 1270px); margin-inline: auto; display: grid; grid-template-columns: 1fr 545px; gap: 20px 40px; align-items: center; }
+  .copy { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .title { margin-top: -4px; }
+  li::before { content: '✓'; font-weight: 700; margin-right: 6px; }
+  .photo img { width: 100%; border-radius: 32px; }
+  .trusted { margin: 32px 0 14px; text-align: center; font: 400 16px/1.2 Inter, sans-serif; }
+  .marquee { width: min(100% - 48px, 1280px); margin-inline: auto; }
+  .client { width: 160px; display: grid; place-items: center; }
+  .client img { width: 80px; }
+  @media (max-width: 1199px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 809px) {
+    section { padding-top: 40px; }
+    .grid { grid-template-columns: 1fr; }
+    .copy { display: contents; }
+    .copy .tag, .copy .btn { justify-self: center; }
+    .title { text-align: center; margin: 0; }
+    .copy > * { order: 1; }
+    .copy > .tag, .copy > .title { order: -1; }
+    .js .grid [data-reveal] { opacity: 1; transform: none; }
+  }
+</style>

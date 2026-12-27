@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import { reviews, stats } from '../../data/home';
+import { links } from '../../data/site';
+
+const half = Math.ceil(reviews.length / 2);
+const rows = [reviews.slice(0, half), reviews.slice(half)];
+---
+<section class="section">
+  <div class="section-head" data-reveal>
+    <span class="tag">Reviews</span>
+    <h2 class="title"><a href={links.googleReviews} target="_blank" rel="noopener">1.500+ Review di Google Kami!</a></h2>
+  </div>
+  <div class="rows">
+    {rows.map((row, r) => (
+      <div class:list={['marquee', { reverse: r === 1 }]} style="--speed:50s">
+        <div class="marquee-track">
+          {[0, 1].map((copy) => row.map((rev) => (
+            <figure aria-hidden={copy ? 'true' : undefined}>
+              <div class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</div>
+              <blockquote>{rev.text}</blockquote>
+              <figcaption>
+                <Image src={rev.avatar} alt="" width={84} height={84} />
+                <span>{rev.name}<small>{rev.role}</small></span>
+              </figcaption>
+            </figure>
+          )))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <dl class="stats">
+    {stats.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+  </dl>
+</section>
+
+<style>
+  .rows { width: min(100%, 1280px); margin: 40px auto; display: grid; gap: 14px; }
+  figure { width: 400px; height: 220px; flex: none; margin-right: 24px; padding: 20px 24px; border-radius: 16px; background: var(--surface-soft); display: flex; flex-direction: column; font-family: var(--display); }
+  .stars { font-size: 21px; line-height: 20px; letter-spacing: 3px; color: #ffcc00; }
+  blockquote { margin: 10px 0 0; font-size: 18px; line-height: 1.4; letter-spacing: -0.04em; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+  figcaption { margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.4; font-weight: 400; letter-spacing: -0.04em; }
+  figcaption img { width: 42px; height: 42px; border-radius: 50%; }
+  small { display: block; font-size: inherit; color: var(--muted); }
+  .stats { display: flex; justify-content: center; margin: 0; font-family: var(--display); }
+  .stats div { display: flex; flex-direction: column-reverse; padding: 6px 40px; text-align: center; }
+  .stats div + div { border-left: 1px solid #ddd; }
+  dd { margin: 0; font-size: 54px; line-height: 1.1; letter-spacing: -0.03em; }
+  dt { font-size: 14px; line-height: 1.4; font-weight: 400; letter-spacing: -0.03em; color: var(--muted); }
+  @media (max-width: 809px) {
+    figure { width: 320px; margin-right: 14px; padding: 18px; }
+    blockquote { font-size: 16px; }
+    .stats div { flex: 1; padding: 6px 10px; justify-content: flex-end; }
+    dd { font-size: 28px; }
+    dt { font-size: 12px; }
+  }
+</style>

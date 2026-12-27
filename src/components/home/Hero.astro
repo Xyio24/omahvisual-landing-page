@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import heroBg from '../../assets/home/hero-bg.jpg';
+import { heroCards } from '../../data/home';
+import { phones, wa } from '../../data/site';
+
+// Tepi sobek di bawah hero. Pola acaknya memakai seed tetap supaya hasil build selalu sama.
+let seed = 7;
+const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+let points = [30, 34];
+for (let size = 44; points.length < 500; size *= 0.6) {
+  points = points.flatMap((y, i) =>
+    i === points.length - 1 ? [y] : [y, (y + points[i + 1]) / 2 + (random() - 0.5) * size],
+  );
+}
+const step = 1440 / (points.length - 1);
+const edge = `M0 80V${points.map((y, i) => `${y.toFixed(1)}H${((i + 1) * step).toFixed(1)}`).join('V')}V80Z`;
+---
+<section class="hero" data-dark-hero>
+  <Image class="bg" src={heroBg} alt="" widths={[640, 1080, 1980]} sizes="100vw" loading="eager" fetchpriority="high" />
+  <div class="content">
+    <h1>Solusi terbaik untuk kebutuhan Event Anda!</h1>
+    <ul class="fan">
+      {heroCards.map((card, i) => (
+        <li class:list={{ 'desktop-only': !card.mobile }} style={`--r:${card.rotate}deg;--i:${i}`}>
+          <a href={card.href}>
+            <Image src={card.image} alt={card.alt} width={400} height={400} fit="cover" loading="eager" />
+            {card.label && <span class:list={['label', card.labelTone]}>{card.label}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p>Sukses mendukung <strong>1.500+</strong> Event di seluruh Indonesia!</p>
+    <div class="cta">
+      <a class="primary" href={wa(phones.adminLed)}>Konsultasi Sekarang!</a>
+      <a class="secondary" href="/project">Project LED</a>
+    </div>
+  </div>
+  <svg class="edge" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d={edge} /></svg>
+</section>
+
+<style>
+  .hero { position: relative; min-height: 830px; background: #050505; color: #fff; overflow: hidden; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(7px); opacity: 0.6; transform: scale(1.04); }
+  .content { position: relative; display: flex; flex-direction: column; align-items: center; padding: 157px 24px 130px; text-align: center; font-family: 'Mona Sans', var(--display); }
+  h1 { max-width: 800px; font-size: 71px; font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+  .fan { display: flex; justify-content: center; margin: 68px 0 74px; }
+  .fan li { width: 184px; flex: none; margin-inline: -39px; transform: rotate(var(--r)); animation: fan 0.9s calc(var(--i) * 60ms) cubic-bezier(0.12, 0.23, 0.2, 1) backwards; }
+  @keyframes fan { from { opacity: 0; transform: translateY(40px) scale(0.8); } }
+  .fan a { position: relative; display: block; transition: transform 0.3s; }
+  .fan a:hover, .fan a:focus-visible { transform: translateY(-14px); }
+  .fan li:hover { z-index: 1; }
+  .fan img { border-radius: 18px; aspect-ratio: 1; object-fit: cover; }
+  .label { position: absolute; bottom: calc(100% + 14px); left: 50%; translate: -50%; padding: 6px 10px; border-radius: 15px; white-space: nowrap; font: 400 18px/22px Inter, sans-serif; letter-spacing: 0; }
+  .label::after { content: ''; position: absolute; top: calc(100% - 2px); left: 50%; border: 8px solid transparent; border-top-color: inherit; border-bottom: 0; }
+  .blue { background: #0073e6; border-color: #0073e6; margin-left: -70px; }
+  .blue::after { left: 80%; }
+  .gray { background: #d4d4d4; border-color: #d4d4d4; color: #050505; }
+  .gray::after { left: 15%; }
+  p { font-size: 16px; line-height: 1.6; font-weight: 400; letter-spacing: 0; color: #e6f2fa; }
+  strong { font-weight: 400; color: #3ba1ff; }
+  .cta { display: flex; align-items: center; gap: 10px; margin-top: 28px; font: 600 16px/24px Inter, sans-serif; letter-spacing: 0; }
+  .cta a { padding: 8px 16px; border-radius: 22px; transition: background 0.2s; }
+  .primary { background: #fafafa; color: #0a0a0a; }
+  .primary:hover { background: #dcdcdc; }
+  .secondary:hover { background: rgb(255 255 255 / 0.15); }
+  .edge { position: absolute; inset: auto 0 -1px; width: 100%; height: 80px; fill: var(--bg); }
+  @media (max-width: 1199px) { .fan li { width: 150px; margin-inline: -28px; } }
+  @media (max-width: 809px) {
+    .hero { min-height: 760px; }
+    .content { padding-top: 170px; }
+    h1 { max-width: 340px; font-size: 29px; }
+    .desktop-only { display: none; }
+    .fan { margin: 110px 0 74px; }
+    .fan li { width: 134px; margin-inline: -14px; }
+    .label { font-size: 15px; translate: -72%; }
+    .gray::after { left: 60%; }
+    p, .cta { font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fan li { animation: none; } }
+</style>

@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import { featuredProjects } from '../../data/home';
+---
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="tag">Project</span>
+      <h2 class="title">1.500+ Project Event LED</h2>
+    </div>
+    <p class="eyebrow">(Selected Project)</p>
+    <ul class="slider" tabindex="0" aria-label="Project pilihan, geser ke samping">
+      {featuredProjects.map((p) => {
+        const Tag = p.youtube ? 'button' : p.href ? 'a' : 'div';
+        return (
+          <li>
+            <Tag class="media" href={p.href} type={p.youtube && 'button'} data-youtube={p.youtube} data-title={p.title} aria-label={p.youtube && `Putar video ${p.title}`}>
+              <Image src={p.image} alt={p.youtube ? '' : p.title} width={800} height={482} fit="cover" />
+              {p.youtube && <span class="play" aria-hidden="true" />}
+            </Tag>
+            <h3>{p.title}</h3>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="more"><a class="btn" href="/project">More Project</a></div>
+  </div>
+</section>
+
+<style>
+  .eyebrow { margin: 30px 0; }
+  .slider { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; border-radius: 32px; }
+  .slider::-webkit-scrollbar { display: none; }
+  li { flex: 0 0 min(400px, 82vw); scroll-snap-align: start; }
+  .media { position: relative; display: block; width: 100%; aspect-ratio: 400 / 241; border-radius: 32px; overflow: hidden; background: #000; }
+  .media :global(img), .media :global(iframe) { width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .play { position: absolute; inset: 0; margin: auto; width: 60px; height: 42px; border-radius: 10px; background: rgb(20 20 20 / 0.8); display: grid; place-items: center; transition: background 0.2s; }
+  .play::before { content: ''; border: 9px solid transparent; border-left: 16px solid #fff; border-right: 0; }
+  button:hover .play { background: #e00; }
+  h3 { margin-top: 10px; text-align: center; font: 500 28px/1.2 var(--body); letter-spacing: -0.03em; }
+  .more { margin-top: 30px; text-align: center; }
+  @media (max-width: 809px) { .eyebrow { text-align: center; } h3 { font-size: 22px; } }
+</style>
+
+<script>
+  // Video YouTube baru dimuat setelah diklik supaya halaman tetap ringan
+  document.querySelectorAll<HTMLButtonElement>('button[data-youtube]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const frame = Object.assign(document.createElement('iframe'), {
+        src: `https://www.youtube-nocookie.com/embed/${button.dataset.youtube}?autoplay=1&rel=0`,
+        title: button.dataset.title,
+        allow: 'autoplay; encrypted-media; picture-in-picture',
+        allowFullscreen: true,
+        referrerPolicy: 'strict-origin-when-cross-origin',
+      });
+      const box = document.createElement('div');
+      for (const attr of button.attributes) if (attr.name === 'class' || attr.name.startsWith('data-astro')) box.setAttribute(attr.name, attr.value);
+      box.append(frame);
+      button.replaceWith(box);
+      frame.focus();
+    });
+  });
+</script>

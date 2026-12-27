@@ -1,0 +1,93 @@
+---
+import { instagramFeedId } from '../../data/home';
+import { links } from '../../data/site';
+import Icon from '../Icon.astro';
+---
+<section class="feed container" data-feed={instagramFeedId}>
+  <div class="profile">
+    <img class="avatar" alt="" width="56" height="56" hidden />
+    <div class="who">
+      <strong data-name>Omah Visual LED</strong>
+      <span>@omahvisual.led</span>
+    </div>
+    <dl hidden>
+      <div><dd data-followers></dd><dt>Followers</dt></div>
+      <div><dd data-following></dd><dt>Following</dt></div>
+    </dl>
+    <a href={links.instagramLed} target="_blank" rel="noopener"><Icon name="instagram" size={18} /><span>Follow Me</span></a>
+  </div>
+  <ul class="posts" hidden></ul>
+</section>
+
+<style>
+  .feed { max-width: 1296px; padding-block: 24px 40px; }
+  .profile { display: flex; align-items: center; gap: 20px; padding: 20px; border-radius: 48px; background: #fff; font: 400 14px/1.3 Inter, sans-serif; letter-spacing: 0; }
+  .avatar { border-radius: 50%; }
+  .who { margin-right: auto; }
+  strong, dd { display: block; margin: 0; font-size: 16px; font-weight: 500; }
+  .who span, dt { color: var(--muted); }
+  dl { display: flex; gap: 40px; margin: 0 80px 0 0; text-align: center; }
+  dl div { display: flex; flex-direction: column; }
+  dl[hidden] { display: none; }
+  .profile a { display: flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 20px; background: #000; color: #fff; font-weight: 500; white-space: nowrap; }
+  .posts { columns: 4; column-gap: 16px; margin-top: 16px; }
+  .posts[hidden] { display: none; }
+  .posts :global(li) { break-inside: avoid; margin-bottom: 16px; border-radius: 32px; overflow: hidden; background: #ddd; }
+  .posts :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 0.4s; }
+  .posts :global(li:nth-child(4n + 2) img), .posts :global(li:nth-child(4n + 3) img) { aspect-ratio: 312 / 405; }
+  .posts :global(a:hover img) { transform: scale(1.04); }
+  @media (max-width: 809px) {
+    .posts { columns: 2; }
+    .posts :global(li) { border-radius: 20px; }
+    dl, dl[hidden] { display: none; }
+    .profile { border-radius: 32px; gap: 14px; }
+    .profile a { padding: 11px; }
+    .profile a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+</style>
+
+<script>
+  interface Feed {
+    extra: { avatar: string; fullName: string; followersCount: number; followingCount: number };
+    media: { mediaUrl: string; permalink: string; caption?: string }[];
+  }
+  const root = document.querySelector<HTMLElement>('[data-feed]')!;
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const isHttps = (url: string) => URL.canParse(url) && new URL(url).protocol === 'https:';
+
+  async function load() {
+    const res = await fetch(`https://api.feedspring.co/${root.dataset.feed}`);
+    if (!res.ok) throw new Error(`FeedSpring ${res.status}`);
+    const { extra, media } = (await res.json()).data as Feed;
+    const count = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
+    $('[data-name]').textContent = extra.fullName;
+    $('[data-followers]').textContent = count.format(extra.followersCount);
+    $('[data-following]').textContent = count.format(extra.followingCount);
+    $('dl').hidden = false;
+    if (isHttps(extra.avatar)) {
+      $<HTMLImageElement>('.avatar').src = extra.avatar;
+      $('.avatar').hidden = false;
+    }
+    const posts = media.filter((m) => isHttps(m.mediaUrl) && isHttps(m.permalink)).slice(0, 8);
+    $('.posts').append(
+      ...posts.map((m) => {
+        const img = Object.assign(new Image(), {
+          loading: 'lazy', src: m.mediaUrl, alt: m.caption?.split('\n')[0].slice(0, 120) || 'Postingan Instagram Omah Visual LED',
+        });
+        const a = Object.assign(document.createElement('a'), { href: m.permalink, target: '_blank', rel: 'noopener' });
+        const li = document.createElement('li');
+        a.append(img);
+        li.append(a);
+        return li;
+      }),
+    );
+    $('.posts').hidden = posts.length === 0;
+  }
+
+  // Dimuat saat hampir terlihat. Kalau gagal, kartu profil dan tombol Follow tetap tampil.
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    observer.disconnect();
+    load().catch((err) => console.warn('Feed Instagram tidak bisa dimuat:', err));
+  }, { rootMargin: '800px' }).observe(root);
+</script>
