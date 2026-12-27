@@ -41,6 +41,7 @@ Website sedang dipindahkan bertahap ke [Astro](https://astro.build). Halaman yan
 | Teks, foto, harga, review, dan FAQ halaman utama | `src/data/home.ts` |
 | Nomor WhatsApp, link sosial media, menu, dan pencarian | `src/data/site.ts` |
 | Warna, font, dan gaya umum | `src/styles/global.css` |
+| Waktu dan bentuk efek muncul | `src/scripts/appear.ts` |
 
 Foto disimpan di `src/assets/`. Ukuran dan formatnya dioptimalkan otomatis saat build.
 
@@ -53,6 +54,7 @@ src/
   components/home/   Bagian-bagian halaman utama
   data/              Isi website
   layouts/           Kerangka HTML dan metadata
+  scripts/           Animasi bersama: smooth scroll, efek muncul, ticker, tepi robek
   assets/            Gambar dan font
 public/              Disalin apa adanya ke hasil build
   *.html, project/   Halaman yang belum dipindah
@@ -60,6 +62,15 @@ public/              Disalin apa adanya ke hasil build
   .htaccess          Aturan URL untuk Apache/LiteSpeed
 server.mjs           Server untuk `npm run preview`
 ```
+
+## Animasi
+
+Animasi memakai [Motion](https://motion.dev) dan smooth scroll memakai [Lenis](https://github.com/darkroomengineering/lenis).
+
+- Efek muncul: tambahkan `data-appear="nama"` di elemen. Daftar nama ada di `src/scripts/appear.ts`.
+- Deretan yang berjalan terus: bungkus dengan `data-ticker="kecepatan"` (piksel per detik), lalu isi di dalam `.track`. Tambahkan `data-reverse` untuk arah sebaliknya.
+- Tepi robek di bawah hero digambar dengan WebGL di `src/scripts/torn-edge.ts`.
+- Kalau pengunjung mengaktifkan "kurangi gerakan" di perangkatnya, animasi dimatikan.
 
 ## Yang perlu diketahui
 
