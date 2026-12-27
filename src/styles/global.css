@@ -1,80 +1,72 @@
 @font-face { font-family: 'Inter Display'; src: url('../assets/fonts/inter-display-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Inter Display'; src: url('../assets/fonts/inter-display-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'Inter Display'; src: url('../assets/fonts/inter-display-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Inter'; src: url('../assets/fonts/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../assets/fonts/inter-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../assets/fonts/inter-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../assets/fonts/inter.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'Geist'; src: url('../assets/fonts/geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'Mona Sans'; src: url('../assets/fonts/mona-sans.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
 
+/* Batas layar: HP < 810px, tablet 810-1199px, laptop 1200-1439px, desktop >= 1440px */
 :root {
+  --letters: 'blwf', 'cv03', 'cv04', 'cv09', 'cv11'; /* bentuk huruf a, l, 6, 9 */
   --bg: #f5f5f5;
   --surface: #fff;
   --surface-soft: #fafafa;
   --ink: #000;
   --muted: #6d6d6d;
-  --line: #eee;
+  --line: #e6e6e6;
   --dark: #121212;
   --blue: #659bff;
   --display: 'Inter Display', 'Inter', system-ui, sans-serif;
   --body: 'Geist', 'Inter', system-ui, sans-serif;
-  --shadow: 0 4px 14px rgb(0 0 0 / 0.08);
-  --header-h: 90px;
+  /* Gerakan pegas: hover, dan perubahan header */
+  --spring: 400ms linear(0, 0.1873, 0.4978, 0.7484, 0.9025, 0.9795, 1.0091, 1.0152, 1.0123, 1.0076, 1.0038, 1.0015, 1);
+  --spring-stiff: 500ms linear(0, 0.1302, 0.3554, 0.5591, 0.7127, 0.8188, 0.8883, 0.9323, 0.9596, 0.9761, 0.986, 0.9919, 0.9953, 0.9973, 0.9985, 0.9991, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis { height: auto; }
+.lenis-stopped { overflow: hidden; }
+.lenis-scrolling iframe { pointer-events: none; }
+[data-lenis-prevent] { overscroll-behavior: contain; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font: 500 17px/1.5 var(--body); letter-spacing: -0.01em; -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-img, svg, iframe { display: block; max-width: 100%; }
-img { height: auto; }
-svg { flex: none; }
+img, svg, iframe { display: block; }
+img { max-width: 100%; height: auto; }
+svg { flex: none; overflow: visible; }
 a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; letter-spacing: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; padding: 0; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
-.container { width: min(100% - 48px, 1240px); margin-inline: auto; }
-.section { padding-block: 64px; }
-.section-head { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
-.title { font: 500 45px/1.2 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
-.title .soft { color: #787878; }
+.section-head { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; text-align: center; }
+.title { font: 500 45px/1.2 var(--display); font-feature-settings: var(--letters); letter-spacing: -0.03em; text-wrap: balance; }
 .tag {
-  display: inline-block; padding: 5px 12px; border: 1px solid var(--line); border-radius: 40px;
-  background: var(--surface); box-shadow: var(--shadow);
-  font: 400 14px/20px var(--display); letter-spacing: -0.03em; color: var(--muted);
+  position: relative; padding: 6px 12px; border-radius: 40px; background: var(--surface); box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+  font: 400 14px/1.4 var(--display); font-feature-settings: var(--letters); letter-spacing: -0.03em; color: var(--muted); white-space: nowrap;
 }
+.tag::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--line); border-radius: inherit; }
 .eyebrow { font: 500 16px/1.2 var(--body); letter-spacing: -0.03em; }
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 10px 20px;
-  border-radius: 40px; background: linear-gradient(100deg, #000 20%, #5c5c5c); color: #fff;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
-  font: 400 14px/20px var(--display); letter-spacing: -0.03em; transition: transform 0.25s, box-shadow 0.25s;
+  display: flex; align-items: center; justify-content: center; width: max-content; padding: 10px 20px;
+  border-radius: 40px; background: linear-gradient(135deg, #000, #6d6d6d); color: #fff; box-shadow: 0 4px 8px rgb(0 0 0 / 0.15);
+  font: 400 14px/1.4 var(--display); font-feature-settings: var(--letters); letter-spacing: -0.04em; white-space: nowrap;
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgb(0 0 0 / 0.25); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Baris yang bergerak terus (logo klien, review) */
-.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.marquee-track { display: flex; width: max-content; animation: marquee var(--speed, 40s) linear infinite; }
-.marquee.reverse .marquee-track { animation-direction: reverse; }
-.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+/* Baris berjalan, digerakkan oleh src/scripts/ticker.ts */
+[data-ticker] { overflow: hidden; }
+[data-ticker].fade { mask-image: linear-gradient(to right, transparent, #000 12.5%, #000 87.5%, transparent); }
+.track { display: flex; width: max-content; }
 
-/* Muncul saat di-scroll. Hanya aktif kalau JavaScript jalan. */
-.js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.8s, transform 0.8s cubic-bezier(0.12, 0.23, 0.2, 0.95); }
-.js [data-reveal].is-visible { opacity: 1; transform: none; }
+/* Efek muncul, dijalankan oleh src/scripts/appear.ts */
+.js [data-appear] { opacity: 0; }
 
-@media (max-width: 809px) {
-  body { font-size: 15px; }
-  .section { padding-block: 48px; }
-  .title { font-size: 34px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .marquee { overflow-x: auto; }
-  .marquee-track { animation: none; }
-  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
-}
+@media (max-width: 1199.98px) { body { font-size: 15px; } }
+@media (max-width: 809.98px) { body { font-size: 14px; } .title { font-size: 35px; } }

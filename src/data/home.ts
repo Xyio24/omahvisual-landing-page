@@ -20,18 +20,20 @@ import step1 from '../assets/home/step-1-konsultasi.png';
 import step2 from '../assets/home/step-2-layout-3d.png';
 import step3 from '../assets/home/step-3-pelunasan.png';
 
-// Kartu foto di hero, urut dari kiri. `rotate` dalam derajat.
+// Kartu foto di hero, urut dari kiri.
+// `desktop` dan `mobile` = [geser x, geser y, putaran derajat] dari titik tengah. Tanpa `mobile`, kartu tidak tampil di HP.
+type Spot = [x: number, y: number, rotate: number];
+interface Pin { text: string; tone: 'blue' | 'gray'; on: 'desktop' | 'mobile' }
 export const heroCards: {
-  image: ImageMetadata; alt: string; href: string; rotate: number;
-  label?: string; labelTone?: 'blue' | 'gray'; mobile?: boolean;
+  image: ImageMetadata; alt: string; href: string; desktop: Spot; mobile?: Spot; pins?: Pin[];
 }[] = [
-  { image: preston, alt: 'Layar LED di Preston Malang', href: '/project/preston-malang', rotate: -7 },
-  { image: nobar, alt: 'Nobar di Plaza Begawan', href: '/project/nobar-at-plaza-begawan', rotate: -8, label: 'Nobar at Plaza Begawan', labelTone: 'blue' },
-  { image: makKun, alt: 'Layar LED di Mak Kun Malang', href: '/project/mak-kun-malang', rotate: -5 },
-  { image: royalWedding, alt: 'Royal Wedding', href: '/project/royal-wedding', rotate: 0 },
-  { image: karnaval, alt: 'Karnaval', href: '/project/karnaval', rotate: 6, mobile: true },
-  { image: guyonWaton, alt: 'Konser Guyon Waton', href: '/project/bnn-guyon-waton', rotate: 7, mobile: true },
-  { image: budiDoremi, alt: 'Konser Budi Doremi', href: '/project/budi-doremi', rotate: 14, label: 'Konser Budi Doremi', labelTone: 'gray', mobile: true },
+  { image: preston, alt: 'Layar LED di Preston Malang', href: '/project/preston-malang', desktop: [-334, 16, -7] },
+  { image: nobar, alt: 'Nobar di Plaza Begawan', href: '/project/nobar-at-plaza-begawan', desktop: [-217, -12, -8], pins: [{ text: 'Nobar at Plaza Begawan', tone: 'blue', on: 'desktop' }] },
+  { image: makKun, alt: 'Layar LED di Mak Kun Malang', href: '/project/mak-kun-malang', desktop: [-108, 0, -5] },
+  { image: royalWedding, alt: 'Royal Wedding', href: '/project/royal-wedding', desktop: [0, 0, 0], mobile: [0, 0, 0], pins: [{ text: 'Royal Wedding', tone: 'blue', on: 'mobile' }] },
+  { image: karnaval, alt: 'Karnaval', href: '/project/karnaval', desktop: [100, 0, 6], mobile: [-95, 0, -5] },
+  { image: guyonWaton, alt: 'Konser Guyon Waton', href: '/project/bnn-guyon-waton', desktop: [201, 7, 7] },
+  { image: budiDoremi, alt: 'Konser Budi Doremi', href: '/project/budi-doremi', desktop: [306, 8, 14], mobile: [97, 16, 14], pins: [{ text: 'Konser Budi Doremi', tone: 'gray', on: 'desktop' }, { text: 'Konser', tone: 'gray', on: 'mobile' }] },
 ];
 
 export const whyUs = {
@@ -109,16 +111,17 @@ export const reviews = [
   { name: 'Desinta_ Wulan', role: 'Customer', avatar: avatar(10), text: 'Bagus sekali dan tidak nyesel nyewa disiniiii' },
 ];
 
+// Angka berjalan dari `from` ke `to` saat terlihat
 export const stats = [
-  { value: '15k+', label: 'Customer Puas' },
-  { value: '100.0%', label: 'Berikan Pelayanan Terbaik' },
-  { value: '35k+', label: 'Total Followers' },
+  { from: 0, to: 15, decimals: 0, suffix: 'k+', label: 'Customer Puas' },
+  { from: 10, to: 100, decimals: 1, suffix: '%', label: 'Berikan Pelayanan Terbaik' },
+  { from: 1, to: 35, decimals: 0, suffix: 'k+', label: 'Total Followers' },
 ];
 
 export const steps = [
-  { icon: 'whatsapp', title: 'Konsultasi via WA or Meeting!', text: 'Konsultasi tentang kebutuhan LED Anda dan jadwalkan tanggal acara yang akan dilaksanakan.', image: step1 },
-  { icon: 'timer', title: 'Layout 3D (apabila dibutuhkan)', text: 'Setelah memenuhi peralatan, konfirmasi, kami akan memberi info harga dan cara pembayaran.', image: step2 },
-  { icon: 'check', title: 'Pemasangan, Eksekusi Acara & Pelunasan', text: 'Setelah pembayaran, segala proses siap dieksekusi oleh tim Omah Visual. Dari pemasangan, pelaksanaan hingga selesai acara.', image: step3 },
+  { icon: 'whatsappSolid', title: 'Konsultasi via WA or Meeting!', titleMobile: undefined, text: 'Konsultasi tentang kebutuhan LED Anda dan jadwalkan tanggal acara yang akan dilaksanakan.', image: step1 },
+  { icon: 'timerSolid', title: 'Layout 3D (apabila dibutuhkan)', titleMobile: undefined, text: 'Setelah memenuhi peralatan, konfirmasi, kami akan memberi info harga dan cara pembayaran.', image: step2 },
+  { icon: 'checkSolid', title: 'Pemasangan, Eksekusi Acara & Pelunasan', titleMobile: 'Pelunasan & Ambil peralatan', text: 'Setelah pembayaran, segala proses siap dieksekusi oleh tim Omah Visual. Dari pemasangan, pelaksanaan hingga selesai acara.', image: step3 },
 ] as const;
 
 export const projectTypes = ['Event Konser', 'Event Wedding', 'Event Gathering', 'Event Outdoor'];
