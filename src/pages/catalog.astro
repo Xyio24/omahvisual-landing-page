@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CatalogTop from '../components/catalog/CatalogTop.astro';
+import ledPhoto from '../assets/catalog/paket-custom.jpg';
+import { rentalImage, rentals } from '../data/rental';
+
+// Tiga foto untuk kartu kamera: produk dengan harga sewa tertinggi dari tiap kategori ini
+const topPrice = (p: (typeof rentals)[number]) => p.prices.at(-1)![1];
+const showcase = ['Camera Lens', 'Camera Mirrorless', 'iPhone']
+  .map((category) => rentals.filter((p) => p.category === category && p.image).sort((a, b) => topPrice(b) - topPrice(a))[0])
+  .flatMap((p) => rentalImage(p?.image ?? null) ?? []);
+---
+<Base
+  title="Katalog Sewa LED, Kamera & iPhone Malang - Omah Visual"
+  description="Pilih katalog Omah Visual: paket LED videotron untuk event, atau sewa kamera, lensa, iPhone, dan perlengkapan foto/video di Malang."
+>
+  <CatalogTop tag="Catalog" muted="Mau sewa" title="apa hari ini?">
+    <ul>
+      <li data-appear="card1">
+        <a href="/catalog/led">
+          <div class="photo"><Image src={ledPhoto} alt="" width={1200} loading="eager" /></div>
+          <h2>LED Videotron</h2>
+          <p>Paket layar LED untuk konser, seminar, dan event, lengkap dengan crew.</p>
+          <span class="btn">Lihat Katalog LED</span>
+        </a>
+      </li>
+      <li data-appear="card2">
+        <a href="/catalog/kamera">
+          <div class="photo gear">{showcase.map((image) => <Image src={image} alt="" width={500} loading="eager" />)}</div>
+          <h2>Kamera & iPhone</h2>
+          <p>{rentals.length} pilihan kamera, lensa, iPhone, lighting, dan audio. Bisa sewa mulai 6 jam.</p>
+          <span class="btn">Lihat Katalog Kamera</span>
+        </a>
+      </li>
+    </ul>
+  </CatalogTop>
+</Base>
+
+<style>
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 1240px; margin-inline: auto; }
+  a {
+    display: flex; flex-direction: column; align-items: center; height: 100%; padding: 20px 20px 28px; border-radius: 30px; background: #fff; text-align: center;
+    box-shadow: 0 0.48px 1.06px -0.42px rgb(16 49 77 / 0.04), 0 1.83px 4.03px -0.83px rgb(16 49 77 / 0.05), 0 8px 17.6px -1.25px rgb(16 49 77 / 0.11);
+  }
+  .photo { width: 100%; height: 380px; border-radius: 20px; overflow: hidden; }
+  .photo > :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale var(--spring); }
+  a:hover .photo:not(.gear) > :global(img) { scale: 1.04; }
+  .gear { display: grid; grid-template-columns: 1fr 1.5fr 1fr; align-items: center; gap: 2%; padding: 16px; border: 1px solid #f0f0f0; background: #fff; }
+  .gear > :global(img) { height: auto; max-height: 340px; object-fit: contain; }
+  a:hover .gear > :global(img) { scale: 1.06; }
+  h2 { margin-top: 24px; font: 600 30px/1.2 var(--display); font-feature-settings: var(--letters); letter-spacing: -0.04em; }
+  p { max-width: 400px; margin: 10px 0 20px; font-weight: 400; color: var(--muted); text-wrap: balance; }
+  .btn { margin-top: auto; }
+  @media (max-width: 1199.98px) { .photo { height: 280px; } }
+  @media (max-width: 809.98px) {
+    ul { grid-template-columns: minmax(0, 1fr); }
+    .photo { height: 210px; }
+    h2 { margin-top: 20px; font-size: 24px; }
+  }
+</style>

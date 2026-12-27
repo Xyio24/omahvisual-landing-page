@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import CatalogTop from '../../components/catalog/CatalogTop.astro';
+import Packages from '../../components/catalog/Packages.astro';
+import Layout3d from '../../components/catalog/Layout3d.astro';
+import Specs from '../../components/home/Specs.astro';
+---
+<Base
+  title="Katalog Sewa LED Videotron Malang - Omah Visual"
+  description="Paket sewa LED videotron indoor dan outdoor untuk konser, seminar, dan event di Malang, lengkap dengan spesifikasi panel dan contoh layout 3D."
+>
+  <CatalogTop tag="Harga" muted="Katalog" title="LED Videotron"><Packages /></CatalogTop>
+  <Specs showCatalogLink={false} />
+  <Layout3d />
+</Base>

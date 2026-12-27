@@ -1,0 +1,38 @@
+---
+// Bagian atas halaman katalog: berkas cahaya di latar, label, dan judul
+interface Props { tag: string; muted: string; title: string }
+const { tag, muted, title } = Astro.props;
+---
+<section>
+  <div class="rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="content">
+    <div class="head">
+      <span class="tag">{tag}</span>
+      <h1><span>{muted}</span> {title}</h1>
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  section { position: relative; background: #f7f7f7; }
+  .rays {
+    position: absolute; inset: 0 0 auto; display: flex; justify-content: center; gap: 10px; height: 1269px; max-height: 100%; opacity: 0.5; overflow: hidden;
+    mask-image: radial-gradient(125% 100% at 0 0, #000 0%, rgb(0 0 0 / 0.224) 88.2883%, transparent 100%);
+  }
+  i { flex: none; height: 1269px; transform: skewX(45deg); background: linear-gradient(rgb(255 255 255 / 0.5) 0%, #fff 83.9344%, rgb(255 255 255 / 0) 100%); }
+  i:nth-child(1) { width: 582px; mask-image: linear-gradient(90deg, transparent 11.4%, #000 25.56%, rgb(0 0 0 / 0.55) 41.7%, rgb(0 0 0 / 0.13) 67.12%, #000 78.23%, transparent 97.3%); }
+  i:nth-child(2) { width: 591px; mask-image: linear-gradient(90deg, transparent 0%, #000 20.04%, transparent 36.18%, #000 55.41%, rgb(0 0 0 / 0.13) 67.12%, #000 78.23%, transparent 97.3%); }
+  i:nth-child(3) { width: 441px; mask-image: linear-gradient(90deg, transparent 9.81%, #000 20.04%, rgb(0 0 0 / 0.55) 28.59%, rgb(0 0 0 / 0.424) 40.09%, #000 48.65%, rgb(0 0 0 / 0.267) 54.5%, rgb(0 0 0 / 0.13) 78.58%, #000 88.55%, transparent 97.3%); }
+  i:nth-child(4) { width: 683px; opacity: 0.6; mask-image: linear-gradient(90deg, transparent 0%, #000 17.66%, rgb(0 0 0 / 0.55) 26.64%, #000 35.23%, transparent 47.7%, rgb(0 0 0 / 0.13) 69.18%, #000 79.15%, transparent 97.3%); }
+  i:nth-child(5) { width: 426px; opacity: 0.75; mask-image: linear-gradient(90deg, transparent 0%, #000 20.04%, rgb(0 0 0 / 0.55) 27.58%, #000 42.34%, transparent 48.6%, rgb(0 0 0 / 0.13) 67.12%, #000 74.95%, #000 82.43%, rgb(0 0 0 / 0.47) 88.67%, transparent 97.3%); }
+  .content { position: relative; display: flex; flex-direction: column; gap: 40px; width: 100%; max-width: 1440px; margin-inline: auto; padding: 100px 60px 60px; }
+  .head { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+  h1 { font: 600 45px/1.3 var(--display); font-feature-settings: var(--letters); letter-spacing: -0.04em; text-wrap: balance; }
+  h1 span { color: #787878; }
+  @media (max-width: 1199.98px) { .content { padding: 80px 40px; } }
+  @media (max-width: 809.98px) {
+    .content { gap: 20px; padding: 90px 20px 60px; }
+    h1 { font-size: 28px; }
+  }
+</style>

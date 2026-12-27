@@ -4,7 +4,7 @@ addEventListener('click', (event) => {
   const link = event.target instanceof Element && event.target.closest('a[href]');
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
   const url = new URL(link.href, location.href);
-  if (url.origin !== location.origin || url.pathname !== '/') return;
+  if (url.origin !== location.origin || !['/', '/catalog'].includes(url.pathname)) return;
   event.preventDefault();
   event.stopImmediatePropagation();
   location.assign(url.href);

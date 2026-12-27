@@ -9,7 +9,7 @@ const legacyPages = {
     'astro:server:setup': ({ server }) => {
       server.middlewares.use(async (req, res, next) => {
         const path = new URL(req.url, 'http://localhost').pathname;
-        if (!/^\/(about-us|catalog|project|project\/[\w-]+)$/.test(path)) return next();
+        if (!/^\/(about-us|project|project\/[\w-]+)$/.test(path)) return next();
         try {
           const html = await readFile(new URL(`./public${path}.html`, import.meta.url));
           res.setHeader('Content-Type', 'text/html; charset=utf-8');

@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { packages } from '../../data/led';
+import { phones, wa } from '../../data/site';
+---
+<ul>
+  {packages.map((p, i) => (
+    <li>
+      <div class="photo"><Image src={p.image} alt={[p.name, p.detail].filter(Boolean).join(' ')} width={800} loading={i < 3 ? 'eager' : 'lazy'} /></div>
+      <div class="info">
+        <h2>{p.name}{p.detail && <span>{p.detail}</span>}</h2>
+        <p>{p.text}</p>
+        <a class="btn" href={wa(phones.adminLed)}>Kontak Admin</a>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul { display: grid; grid-template-columns: repeat(3, minmax(50px, 1fr)); gap: 20px; }
+  li {
+    display: flex; flex-direction: column; gap: 20px; height: 505px; padding: 20px; border-radius: 20px; background: #fff; color: #252e3d;
+    box-shadow: 0 0.48px 1.06px -0.42px rgb(16 49 77 / 0.04), 0 1.83px 4.03px -0.83px rgb(16 49 77 / 0.05), 0 8px 17.6px -1.25px rgb(16 49 77 / 0.11);
+  }
+  .photo { position: relative; flex: 1; min-height: 0; border-radius: 19px; overflow: hidden; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .info { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+  h2 { font: 600 26px/1.2 var(--body); letter-spacing: 0; }
+  h2 span { display: block; margin-top: 5px; }
+  h2:not(:has(span)) { padding-bottom: 5px; }
+  p { padding: 10px; font-size: 17px; line-height: 1.4; font-weight: 300; letter-spacing: 0; }
+  .btn { margin-top: 15px; }
+  @media (max-width: 1199.98px) { ul { grid-template-columns: repeat(2, minmax(50px, 1fr)); } }
+  @media (max-width: 809.98px) { ul { grid-template-columns: minmax(0, 1fr); } }
+</style>

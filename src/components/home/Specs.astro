@@ -1,8 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import { products } from '../../data/home';
+
+interface Props { showCatalogLink?: boolean }
+const { showCatalogLink = true } = Astro.props;
 ---
-<section>
+<section class:list={{ 'no-link': !showCatalogLink }}>
   <div class="head">
     <span class="tag">Features</span>
     <h2><span>Spesifikasi</span> LED Videotron</h2>
@@ -19,7 +22,7 @@ import { products } from '../../data/home';
       </li>
     ))}
   </ul>
-  <a href="/catalog"><div data-appear="button"><span class="btn">Katalog LED</span></div></a>
+  {showCatalogLink && <a href="/catalog/led"><div data-appear="button"><span class="btn">Katalog LED</span></div></a>}
 </section>
 
 <style>
@@ -40,6 +43,9 @@ import { products } from '../../data/home';
   .panel { position: relative; flex: 1; width: 100%; }
   .panel img { position: absolute; top: 8px; left: 50%; width: 175px; height: 175px; margin-left: -87.5px; object-fit: cover; }
   .panel p { position: absolute; inset: auto 0 21px; text-align: center; }
+  /* Di halaman katalog, tanpa tombol di bawah kartu */
+  .no-link { height: 700px; justify-content: center; }
+  .no-link .head { gap: 16px; }
   @media (max-width: 1439.98px) {
     .cards > li { font-size: 18px; }
     .specs { font-size: 15px; }
@@ -54,10 +60,12 @@ import { products } from '../../data/home';
   }
   @media (max-width: 809.98px) {
     section { padding-inline: 40px; }
+    .no-link { height: auto; }
+    .no-link .specs { font-size: 12px; }
     h2 { font-size: 35px; }
     .cards { grid-template-columns: minmax(0, 1fr); width: 100%; }
     .cards > li { position: sticky; top: 90px; height: 420px; font-size: 16px; }
-    .specs { font-size: 13px; }
+    section:not(.no-link) .specs { font-size: 13px; }
     .panel p { font-size: 20px; letter-spacing: -0.4px; bottom: 18px; }
     .panel img { top: 34px; width: 150px; height: 150px; margin-left: -75px; }
   }
