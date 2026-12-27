@@ -1,0 +1,76 @@
+---
+import { projectTypes } from '../../data/home';
+import { formPhone, links, phones, wa } from '../../data/site';
+import Icon from '../Icon.astro';
+
+const socials = [
+  { icon: 'whatsapp', label: 'WhatsApp', href: wa(phones.adminLed) },
+  { icon: 'pin', label: 'Lokasi', href: links.lokasi },
+  { icon: 'instagram', label: 'Instagram', href: links.instagramLed },
+  { icon: 'youtube', label: 'YouTube', href: links.youtube },
+] as const;
+---
+<section id="contact">
+  <div class="head">
+    <p class="eyebrow">(Contact)</p>
+    <h2>Kontak Kami!</h2>
+    <p class="text">Siap mewujudkan proyek Anda? Hubungi kami melalui media sosial dibawah ini! input form kamu dapatkan promo menarik!</p>
+    <ul>{socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener" aria-label={s.label}><Icon name={s.icon} size={22} /></a></li>)}</ul>
+  </div>
+  <form data-phone={formPhone}>
+    <label>Nama<input name="name" required placeholder="Salman Firdaus" autocomplete="name" /></label>
+    <label>Nomor HP<input name="phone" type="tel" required placeholder="+62 812 -3456 -789" autocomplete="tel" /></label>
+    <label>Proyek
+      <span class="select">
+        <select name="project" required>
+          <option value="" disabled selected>Select…</option>
+          {projectTypes.map((t) => <option>{t}</option>)}
+        </select>
+      </span>
+    </label>
+    <button class="btn" type="submit">Submit</button>
+  </form>
+</section>
+
+<style>
+  section { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 64px 0 144px; background: var(--dark); color: #fff; scroll-margin-top: 30px; }
+  .head { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+  h2 { font: 500 28px/1.2 var(--body); letter-spacing: -0.03em; }
+  .text { max-width: 440px; color: rgb(255 255 255 / 0.5); }
+  ul { display: flex; gap: 20px; }
+  li a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgb(255 255 255 / 0.15); backdrop-filter: blur(5px); transition: background var(--spring), color var(--spring); }
+  li a:hover { background: #fff; color: #000; }
+  form { position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px; width: 600px; padding: 44px; border-radius: 24px; background: #fff; box-shadow: 0 10px 20px rgb(0 0 0 / 0.15); }
+  form::after { content: ''; position: absolute; inset: 0; border: 2px solid #fafafa; border-radius: inherit; pointer-events: none; }
+  label { display: grid; gap: 4px; width: 100%; font: 400 15px/1.4 var(--display); font-feature-settings: var(--letters); letter-spacing: -0.03em; color: var(--muted); }
+  input, select { width: 100%; height: 40px; padding: 0 12px; border: 1px solid #f4f4f4; border-radius: 10px; outline: 0; background: #fafafa; font-size: 16px; line-height: 1.2; color: #1c1c1c; }
+  input:focus, select:focus { border-color: #4686fe; }
+  input::placeholder { color: #aeaeae; }
+  select { appearance: none; cursor: pointer; }
+  select:has(option[value='']:checked) { color: #999; }
+  .select { position: relative; }
+  .select::after { content: ''; position: absolute; right: 16px; top: 14px; width: 7px; height: 7px; border: solid #999; border-width: 0 1.5px 1.5px 0; rotate: 45deg; pointer-events: none; }
+  .btn { width: 180px; font: 500 16px/1.4 var(--display); font-feature-settings: var(--letters); letter-spacing: -0.04em; }
+  @media (max-width: 1439.98px) { section { padding-bottom: 104px; } }
+  @media (max-width: 809.98px) {
+    section { padding: 104px 20px; }
+    .text { max-width: 324px; }
+    form { width: 100%; padding: 34px; }
+  }
+</style>
+
+<script>
+  import { wa } from '../../data/site';
+  const form = document.querySelector<HTMLFormElement>('#contact form')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const text = [
+      'Halo Omah Visual LED, saya ingin konsultasi sewa LED.',
+      `Nama: ${data.get('name')}`,
+      `Nomor HP: ${data.get('phone')}`,
+      `Proyek: ${data.get('project')}`,
+    ].join('\n');
+    window.open(wa(form.dataset.phone!, text), '_blank', 'noopener');
+  });
+</script>

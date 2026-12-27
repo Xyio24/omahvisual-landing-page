@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import WhyUs from '../components/home/WhyUs.astro';
+import InstagramFeed from '../components/home/InstagramFeed.astro';
+import Projects from '../components/home/Projects.astro';
+import Specs from '../components/home/Specs.astro';
+import Reviews from '../components/home/Reviews.astro';
+import HowToRent from '../components/home/HowToRent.astro';
+import Contact from '../components/home/Contact.astro';
+import Faq from '../components/home/Faq.astro';
+---
+<Base>
+  <Hero />
+  <WhyUs />
+  <InstagramFeed />
+  <Projects />
+  <!-- Di layar < 1440px, review tampil sebelum spesifikasi -->
+  <div class="swap">
+    <div><Specs /></div>
+    <div class="reviews"><Reviews /></div>
+  </div>
+  <HowToRent />
+  <Contact />
+  <Faq />
+</Base>
+
+<style>
+  .swap { display: grid; grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 1439.98px) { .reviews { order: -1; } }
+</style>

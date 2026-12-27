@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import logoKamera from '../assets/logo-kamera.png';
+import { links, phones, wa } from '../data/site';
+import Icon from './Icon.astro';
+
+const items = [
+  { label: 'Admin LED', href: wa(phones.adminLed), icon: 'whatsapp', tone: 'green' },
+  { label: 'Admin Rental', href: wa(phones.adminRental), icon: 'whatsapp', tone: 'green' },
+  { label: 'Gudang LED', href: links.mapsGudangLed, icon: 'pin', tone: 'dark' },
+  { label: 'Alamat Rental', href: links.mapsRental, icon: 'pin', tone: 'dark' },
+] as const;
+---
+<div class="floating intro" data-appear="floating">
+  <ul id="floating-list">
+    {items.map((i) => (
+      <li class="extra"><a href={i.href} target="_blank" rel="noopener"><span>{i.label}</span><i class={i.tone}><Icon name={i.icon} size={33} /></i></a></li>
+    ))}
+    <li class="kamera"><a href={links.websiteKamera} target="_blank" rel="noopener"><span>Website Kamera</span><i><Image src={logoKamera} alt="" width={120} height={120} /></i></a></li>
+  </ul>
+  <button type="button" aria-label="Kontak cepat" aria-expanded="false" aria-controls="floating-list">
+    <span class="when-closed"><Icon name="chat" size={30} /></span>
+    <span class="when-open"><Icon name="close" size={30} /></span>
+  </button>
+</div>
+
+<style>
+  /* .intro = tampilan 5 detik pertama, .open = semua kontak terbuka */
+  .floating { position: fixed; right: 35px; bottom: 40px; z-index: 10; display: grid; justify-items: end; gap: 10px; pointer-events: none; }
+  ul { display: grid; gap: 10px; }
+  .extra { display: none; }
+  .kamera { visibility: hidden; }
+  .intro .kamera { visibility: visible; }
+  .open .extra { display: block; }
+  .open .kamera { visibility: visible; }
+  a, button { pointer-events: auto; }
+  a { display: flex; align-items: center; justify-content: flex-end; gap: 20px; color: #000; font: 400 14px/1.2 Inter, sans-serif; letter-spacing: 0; transition: translate var(--spring); }
+  a:hover { translate: 0 -3px; }
+  a span { display: grid; place-items: center; width: 115px; height: 36px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); }
+  .kamera span { width: 127px; }
+  i, button { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; color: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); }
+  i img { width: 60px; height: 60px; border-radius: 50%; }
+  .kamera i { box-shadow: 0 1px 2px rgb(255 255 255 / 0.25); }
+  .green { background: linear-gradient(#5ffb7b, #32a933); }
+  .dark { background: #2b2b2b; }
+  button { position: relative; z-index: 1; background: #3176d6; }
+  .when-open, .open .when-closed { display: none; }
+  .open .when-open { display: block; }
+  @media (max-width: 809.98px) { .floating { right: 20px; bottom: 20px; } }
+</style>
+
+<script>
+  import { animate } from 'motion';
+  import { reducedMotion } from '../scripts/appear';
+
+  const root = document.querySelector<HTMLElement>('.floating')!;
+  const button = root.querySelector('button')!;
+  const kamera = root.querySelector<HTMLElement>('.kamera')!;
+  const spring = { type: 'spring', bounce: 0.2, duration: 0.4 } as const;
+
+  // Setelah 5 detik, tombol Website Kamera masuk ke balik tombol utama
+  setTimeout(() => {
+    if (!root.classList.contains('intro')) return;
+    kamera.querySelector<HTMLElement>('span')!.style.visibility = 'hidden';
+    const done = () => {
+      root.classList.remove('intro');
+      kamera.querySelector<HTMLElement>('span')!.style.visibility = '';
+      kamera.style.transform = '';
+    };
+    if (reducedMotion) done();
+    else animate(kamera, { y: 70 }, spring).then(done);
+  }, 5350);
+
+  const toggle = (open: boolean) => {
+    root.classList.remove('intro');
+    root.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', String(open));
+    if (open && !reducedMotion) animate(root.querySelectorAll('li'), { y: [328, 0] }, spring);
+  };
+  button.addEventListener('click', () => toggle(!root.classList.contains('open')));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && root.classList.contains('open') && toggle(false));
+</script>

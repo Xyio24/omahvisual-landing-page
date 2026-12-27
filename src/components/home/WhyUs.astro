@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../assets/home/why-us.jpg';
+import { clients, whyUs } from '../../data/home';
+import { phones, wa } from '../../data/site';
+---
+<section id="kenapa-ovis">
+  <div class="grid">
+    <div class="copy">
+      <div class="head">
+        <span class="tag">Why Us?</span>
+        <h2 class="title">Kenapa sewa di Omah Visual LED?</h2>
+      </div>
+      <div class="text">
+        {whyUs.intro.map((p) => <p>{p}</p>)}
+        <ul>{whyUs.points.map((p) => <li>✔ {p}</li>)}</ul>
+        <p>{whyUs.outro}</p>
+      </div>
+      <div class="action" data-appear="button"><a class="btn" href={wa(phones.adminLed)}>Kontak Admin LED!</a></div>
+    </div>
+    <Image class="photo" src={photo} alt="Penonton nobar di depan layar LED Omah Visual" widths={[700, 1090]} sizes="(max-width: 809px) 350px, 545px" />
+  </div>
+  <p class="trusted">Telah dipercaya oleh :</p>
+  <div class="clients" data-appear="logos">
+    <div class="fade" data-ticker="30">
+      <ul class="track">
+        {clients.map((c) => <li><Image src={c.image} alt={c.name} width={160} height={160} /></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  section { width: 100%; max-width: 1440px; margin-inline: auto; padding: 0 80px 40px; }
+  .grid { display: flex; align-items: center; justify-content: center; gap: 20px; }
+  .copy { width: 55%; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .text { display: grid; gap: 20px; }
+  .photo { flex: none; width: 545px; height: 415px; object-fit: cover; border-radius: 30px; }
+  .trusted { margin: 18px 0 10px; text-align: center; font: 400 16px/1.2 Inter, sans-serif; letter-spacing: 0; }
+  .clients [data-ticker] { height: 100px; padding: 10px; }
+  .track { gap: 80px; }
+  .track li { width: 80px; flex: none; }
+  .track img { width: 80px; height: 80px; }
+  @media (max-width: 1439.98px) {
+    .copy { width: 50%; }
+    .photo { width: 493px; height: 514px; }
+  }
+  @media (max-width: 1199.98px) {
+    .grid { width: 110%; margin-left: -5%; }
+    .copy { width: 48%; }
+    .photo { width: 345px; height: 536px; }
+    .title { font-size: 35px; }
+    .text li:nth-child(n + 5) { display: none; }
+    .trusted { margin-top: 58px; }
+  }
+  @media (max-width: 809.98px) {
+    section { padding: 0 0 40px; }
+    .grid { display: grid; justify-items: center; gap: 20px; width: 100%; margin: 0; }
+    .copy { display: contents; }
+    .head { align-items: center; text-align: center; order: 0; width: 340px; max-width: 100%; }
+    .photo { order: 1; width: min(350px, 100% - 40px); height: 250px; }
+    .text { order: 2; width: min(340px, 100% - 40px); }
+    .action { order: 3; margin-top: 11px; }
+    .title { font-size: 31px; }
+    .trusted { margin-top: 20px; }
+  }
+</style>

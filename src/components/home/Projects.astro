@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import { featuredProjects } from '../../data/home';
+---
+<section>
+  <div class="inner" data-appear="project">
+    <div class="section-head">
+      <span class="tag">Project</span>
+      <h2 class="title">1.500+ Project Event LED</h2>
+    </div>
+    <p class="eyebrow">(Selected Project)</p>
+    <div class="slider" data-ticker="50">
+      <ul class="track">
+        {featuredProjects.map((p) => {
+          const Tag = p.youtube ? 'button' : p.href ? 'a' : 'div';
+          return (
+            <li>
+              <Tag class="media" href={p.href} type={p.youtube && 'button'} data-youtube={p.youtube} data-title={p.title} aria-label={p.youtube && `Putar video ${p.title}`}>
+                <Image src={p.image} alt={p.youtube ? '' : p.title} width={800} height={482} fit="cover" />
+                {p.youtube && (
+                  <svg class="play" viewBox="0 0 68 48" aria-hidden="true">
+                    <path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" />
+                    <path d="M 45,24 27,14 27,34" fill="#fff" />
+                  </svg>
+                )}
+              </Tag>
+              <h3>{p.title}</h3>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+    <a href="/project"><div data-appear="button"><span class="btn">More Project</span></div></a>
+  </div>
+</section>
+
+<style>
+  section { padding: 64px 0; scroll-margin-top: 30px; }
+  .inner { display: flex; flex-direction: column; align-items: center; gap: 30px; width: 100%; max-width: 1240px; margin-inline: auto; }
+  .eyebrow { width: 100%; }
+  .slider { width: 100%; height: 289px; padding-block: 2px; border-radius: 10px; }
+  .track { gap: 10px; }
+  li { display: grid; gap: 10px; width: 400px; flex: none; }
+  .media { position: relative; display: block; width: 100%; height: 241.4px; border-radius: 30px; overflow: hidden; }
+  .media :global(img), .media :global(iframe) { width: 100%; height: 100%; object-fit: cover; border: 0; }
+  .play { position: absolute; inset: 0; margin: auto; width: 68px; height: 48px; }
+  .play path:first-child { fill: #212121; fill-opacity: 0.8; transition: fill 0.1s cubic-bezier(0.4, 0, 1, 1), fill-opacity 0.1s cubic-bezier(0.4, 0, 1, 1); }
+  .media:hover .play path:first-child { fill: #f00; fill-opacity: 1; }
+  h3 { text-align: center; font: 500 28px/1.2 var(--body); letter-spacing: -0.03em; }
+  @media (max-width: 1439.98px) { .inner { padding-inline: 24px; } }
+  @media (max-width: 1199.98px) { .title { font-size: 45px; } }
+  @media (max-width: 809.98px) {
+    section { padding-block: 30px; scroll-margin-top: 50px; }
+    .inner { padding-inline: 16px; }
+    .eyebrow { width: auto; }
+  }
+</style>
+
+<script>
+  // Video YouTube baru dimuat setelah diklik supaya halaman tetap ringan
+  document.querySelector('.slider')!.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('button[data-youtube]');
+    if (!button) return;
+    const frame = Object.assign(document.createElement('iframe'), {
+      src: `https://www.youtube-nocookie.com/embed/${button.dataset.youtube}?autoplay=1&rel=0`,
+      title: button.dataset.title,
+      allow: 'autoplay; encrypted-media; picture-in-picture',
+      allowFullscreen: true,
+      referrerPolicy: 'strict-origin-when-cross-origin',
+    });
+    const box = document.createElement('div');
+    for (const attr of button.attributes) if (attr.name === 'class' || attr.name.startsWith('data-astro')) box.setAttribute(attr.name, attr.value);
+    box.append(frame);
+    button.replaceWith(box);
+    frame.focus();
+  });
+</script>

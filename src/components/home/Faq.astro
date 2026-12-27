@@ -1,0 +1,83 @@
+---
+import { faqs } from '../../data/home';
+import Icon from '../Icon.astro';
+
+const half = Math.ceil(faqs.length / 2);
+---
+<section id="faq">
+  <div class="section-head">
+    <p class="eyebrow">(FAQ)</p>
+    <h2 class="title">Masih Bingung?<br /><span>Cari Jawaban disini!</span></h2>
+  </div>
+  <div class="columns" data-appear="faq">
+    {[faqs.slice(0, half), faqs.slice(half)].map((column, c) => (
+      <div>
+        {column.map((f, i) => (
+          <div class="item">
+            <h3>
+              <button type="button" aria-expanded="false" aria-controls={`faq-${c}-${i}`}>
+                {f.question}<span class="icon"><Icon name="plus" size={12} /></span>
+              </button>
+            </h3>
+            <div class="answer" id={`faq-${c}-${i}`}>
+              <div>
+                <p>{f.before}</p>
+                {f.lead && <p>{f.lead}</p>}
+                <ul>{f.list.map((item) => <li>{item}</li>)}</ul>
+                {f.after && <p>{f.after}</p>}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  section { display: flex; flex-direction: column; align-items: center; gap: 64px; width: 100%; max-width: 1240px; margin-inline: auto; padding: 144px 0 200px; }
+  .title { font-feature-settings: normal; }
+  .title span { color: #727272; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 16px; width: 100%; }
+  .columns > div { display: grid; gap: 16px; }
+  .item { border-radius: 16px; background: #fff; overflow: hidden; box-shadow: 0 0.6px 0.6px -1.25px rgb(0 0 0 / 0.18), 0 2.3px 2.3px -2.5px rgb(0 0 0 / 0.16), 0 10px 10px -3.75px rgb(0 0 0 / 0.06); }
+  h3 { font: inherit; }
+  button { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; width: 100%; padding: 24px; text-align: left; }
+  .icon { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #000; color: #fff; }
+  .icon :global(path) { stroke-width: 3; }
+  .answer > div { display: grid; gap: 1lh; padding: 0 48px 24px 24px; margin-top: -8px; color: #727272; }
+  :global(.js) .answer { height: 0; opacity: 0; visibility: hidden; overflow: hidden; }
+  @media (max-width: 1439.98px) { section { gap: 40px; padding: 80px 24px; }
+    .columns { grid-template-columns: minmax(0, 1fr); max-width: 810px; }
+    .columns, .columns > div { gap: 8px; }
+  }
+  @media (max-width: 1199.98px) {
+    .title { font-size: 45px; }
+  }
+  @media (max-width: 809.98px) {
+    section { padding: 104px 16px; }
+    .title { font-size: 35px; }
+  }
+</style>
+
+<script>
+  import { animate } from 'motion';
+  import { reducedMotion } from '../../scripts/appear';
+
+  const spring = reducedMotion ? { duration: 0 } : ({ type: 'spring', stiffness: 400, damping: 64, mass: 1 } as const);
+  for (const button of document.querySelectorAll<HTMLButtonElement>('#faq button')) {
+    const answer = document.getElementById(button.getAttribute('aria-controls')!)!;
+    const icon = button.querySelector('svg')!;
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      answer.style.visibility = 'visible';
+      animate(icon, { rotate: open ? -135 : 0 }, spring);
+      animate(answer, { height: open ? answer.scrollHeight : 0, opacity: open ? 1 : 0 }, spring).then(() => {
+        if (button.getAttribute('aria-expanded') !== String(open)) return;
+        if (open) answer.style.height = 'auto';
+        else answer.style.visibility = 'hidden';
+      });
+    });
+  }
+</script>
