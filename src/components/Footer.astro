@@ -5,33 +5,37 @@ import Icon from './Icon.astro';
 const socials = [
   { icon: 'phone', label: 'WhatsApp', href: wa(phones.adminRental) },
   { icon: 'mail', label: 'Email', href: `mailto:${site.email}` },
-  { icon: 'instagram', label: 'Instagram', href: links.instagramKamera },
+  { icon: 'instagramRound', label: 'Instagram', href: links.instagramKamera },
   { icon: 'tiktok', label: 'TikTok', href: links.tiktok },
 ] as const;
 const columns = [
-  { title: 'Links', items: [{ label: 'Home', href: '/' }, ...nav] },
-  { title: 'More Resources', items: [{ label: 'Sosial Media', href: links.instagramLed }, { label: 'FAQ', href: '/#faq' }] },
+  { title: 'Links', items: [{ label: 'Home', href: '/' }, ...nav.filter((n) => n.label !== 'Project')] },
+  { title: 'More Resources', items: [{ label: 'Blog', href: '/' }, { label: 'Partnership', href: '/' }, { label: 'Sosial Media', href: links.instagramLed }, { label: 'FAQ', href: '/#faq' }] },
 ];
 ---
 <footer>
-  <div class="inner">
+  <div class="inner" data-appear="footer">
     <div class="top">
       <div class="contact">
-        <h2>Kontak Kami</h2>
-        <ul class="socials">
-          {socials.map((s) => <li><a href={s.href} aria-label={s.label}><Icon name={s.icon} size={17} /></a></li>)}
-        </ul>
+        <div>
+          <h2>Kontak Kami</h2>
+          <ul class="socials">
+            {socials.map((s) => <li><a href={s.href} aria-label={s.label}><Icon name={s.icon} size={16} /></a></li>)}
+          </ul>
+        </div>
         <form class="promo" data-phone={formPhone}>
           <input type="tel" name="phone" required placeholder="08123xxxxxxxx" aria-label="Nomor HP" autocomplete="tel" />
           <button type="submit">Promo Terbaru!</button>
         </form>
       </div>
-      {columns.map((col) => (
-        <nav aria-label={col.title}>
-          <h3>{col.title}</h3>
-          <ul>{col.items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
-        </nav>
-      ))}
+      <div class="links">
+        {columns.map((col) => (
+          <nav aria-label={col.title}>
+            <h3>{col.title}</h3>
+            <ul>{col.items.map((i) => <li><a href={i.href}>{i.label}</a></li>)}</ul>
+          </nav>
+        ))}
+      </div>
     </div>
     <div class="maps">
       {mapEmbeds.map((m) => <iframe title={m.title} src={m.src} loading="lazy" />)}
@@ -41,26 +45,40 @@ const columns = [
 </footer>
 
 <style>
-  footer { padding: 64px 24px 40px; font: 500 16px/22px var(--display); letter-spacing: -0.04em; color: var(--muted); }
-  .inner { max-width: 1160px; margin-inline: auto; }
-  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 211px) minmax(0, 211px); gap: 40px 10px; padding: 0 10px 40px; border-bottom: 1px solid var(--line); }
-  h2 { font: 500 26px/34px var(--display); letter-spacing: -0.03em; color: #767676; }
-  h3 { font: inherit; color: #767676; margin-bottom: 8px; }
-  nav li a { display: inline-block; padding-block: 4px; }
-  nav li a:hover { color: #000; }
-  .socials { display: flex; gap: 20px; margin: 20px 0 36px; }
-  .socials a { width: 35px; height: 35px; border-radius: 50%; display: grid; place-items: center; background: rgb(0 0 0 / 0.15); color: #000; }
-  .promo { display: flex; width: min(500px, 100%); padding: 8px; border-radius: 100px; background: #fff; box-shadow: var(--shadow); }
-  .promo input { flex: 1; min-width: 0; border: 0; background: none; padding: 0 16px; border-radius: 100px; }
-  .promo button { padding: 11px 20px; border-radius: 92px; background: #2563d9; color: #fff; }
-  .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+  footer { font: 500 16px/1.4 var(--display); font-feature-settings: var(--letters); letter-spacing: -0.04em; color: var(--muted); overflow: hidden; }
+  .inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 1300px; margin-inline: auto; padding: 64px 80px 40px; }
+  .top { display: grid; grid-template-columns: repeat(5, minmax(50px, 1fr)); gap: 40px; padding-bottom: 40px; border-bottom: 1px solid #eee; }
+  .contact { grid-column: span 3; display: grid; gap: 32px; align-content: start; }
+  .links { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  h2 { font: 500 26px/1.3 var(--display); font-feature-settings: var(--letters); letter-spacing: -0.03em; color: #999; }
+  h3 { font: inherit; color: #aeaeae; }
+  nav { display: grid; gap: 8px; align-content: start; }
+  nav ul { display: grid; gap: 8px; justify-items: start; }
+  nav a { display: block; transition: color var(--spring); }
+  nav a:hover { color: #000; }
+  .socials { display: flex; gap: 20px; margin-top: 20px; }
+  .socials a { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%; background: rgb(0 0 0 / 0.15); color: #000; transition: background var(--spring), color var(--spring); }
+  .socials a:hover { background: #000; color: #fff; }
+  .promo { position: relative; width: 500px; max-width: 100%; }
+  .promo input { width: 100%; height: 60px; padding: 20px 164px 20px 24px; border: 0; border-radius: 100px; background: #fff; box-shadow: 0 4px 8px rgb(0 0 0 / 0.08), inset 0 0 0 1px #f4f4f4; font-weight: 400; color: #000; }
+  .promo input::placeholder { color: #aeaeae; }
+  .promo button { position: absolute; top: 8px; right: 8px; width: 140px; height: 44px; border-radius: 92px; background: var(--blue); color: #fff; box-shadow: 0 4px 8px rgb(0 0 0 / 0.15); }
+  .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-inline: -10px; }
   .maps iframe { width: 100%; height: 300px; border: 0; }
-  .copyright { margin-top: 40px; text-align: center; font: 400 15px/21px var(--display); color: #000; }
-  @media (max-width: 809px) {
-    footer { padding-bottom: 110px; }
-    .top { grid-template-columns: 1fr 1fr; }
-    .contact { grid-column: 1 / -1; }
-    .maps { grid-template-columns: 1fr; }
+  .copyright { text-align: center; font: 400 15px/1.4 var(--display); font-feature-settings: var(--letters); letter-spacing: -0.03em; color: #000; }
+  @media (max-width: 1199.98px) {
+    .inner { padding-inline: 40px; }
+    .top { grid-template-columns: minmax(0, 1fr); gap: 64px; }
+    .contact { grid-column: auto; display: flex; justify-content: space-between; align-items: center; }
+    .links { grid-column: auto; grid-template-columns: 150px 150px; gap: 32px; }
+    .promo { width: 400px; }
+  }
+  @media (max-width: 809.98px) {
+    .inner { padding: 40px 24px; }
+    .contact { flex-direction: column; align-items: stretch; gap: 32px; }
+    .links { grid-template-columns: 1fr 1fr; }
+    .promo { width: 100%; }
+    .maps { grid-template-columns: minmax(0, 1fr); margin-inline: 0; }
   }
 </style>
 
